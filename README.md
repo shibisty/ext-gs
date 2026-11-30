@@ -1,101 +1,101 @@
 # Game Save Viewer
 
-Просмотр и правка игровых сохранений в браузере (расширение для Chrome / Firefox). Всё работает локально, файлы никуда не отправляются.
+View and edit game saves in the browser (an extension for Chrome / Firefox). Everything runs locally; files are never sent anywhere.
 
-Разбор сейвов — библиотека **gsr (Game Save Reader)**, пакеты `@gsrjs/*` (пакет на каждую игру), отдельный репозиторий `C:\OSPanel6\home\gsr` (с 28.11.2026; публикация в npm и JSR — там). Описания форматов ниже — что видно в расширении; код и сборка встроенных наборов данных (`tools/*-pack`) — в gsr.
+Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packages (one package per game), a separate repository `C:\OSPanel6\home\gsr` (since 28.11.2026; npm and JSR publishing lives there). The format notes below describe what the extension shows; the code and the build of the built-in data packs (`tools/*-pack`) are in gsr.
 
-## Что сейчас работает (0.31.1, 28.11.2026)
+## What works now (0.31.1, 28.11.2026)
 
-| Игра | Формат | Статус | Просмотр | Правка |
+| Game | Format | Status | Viewing | Editing |
 |---|---|---|---|---|
-| Fallout: New Vegas | `.fos` | бета, основная игра | полный (см. ниже) | полная (см. ниже) |
-| Fallout 3 | `.fos` | бета | разбор файла, данные, диагностика | общий с New Vegas код, на сейвах Fallout 3 не проверялся |
-| Skyrim LE | `.ess` v9 | стабильно | обзор, статистика, данные | заголовок (имя, уровень, локация, дата, раса, пол, опыт), Misc Stats |
-| Skyrim SE / AE | `.ess` v12 (LZ4 / zlib) | стабильно | обзор, статистика, данные | как у Skyrim LE |
-| S.T.A.L.K.E.R.: Тень Чернобыля | `.sav` (оригинал и OpenXRay) | бета, вторая основная игра | полный (см. ниже) | деньги, ранг, репутация, здоровье, предметы, задания, инфопоршни, тайники (см. ниже) |
-| S.T.A.L.K.E.R.: Чистое небо | `.sav` (оригинал и OpenXRay) | бета | обзор, персонаж, задания, карта, статистика, данные | деньги, ранг, репутация, здоровье, предметы |
-| S.T.A.L.K.E.R.: Зов Припяти | `.sav` / `.scop` (OpenXRay) | бета | как у «Чистого неба»; игрок из `.player.ltx`; тайники | как у «Чистого неба» (у сейвов с `.player.ltx` — через него); выдача тайников |
-| Vampire: The Masquerade – Bloodlines | `.sav` (оригинал и Unofficial Patch) | бета | обзор, персонаж (атрибуты, умения, дисциплины), задания, инвентарь, опыт, переменные `G`, сущности карты, **карты всех 108 уровней** | характеристики, опыт, человечность, кровь, количество предметов, переменные `G` |
+| Fallout: New Vegas | `.fos` | beta, main game | full (see below) | full (see below) |
+| Fallout 3 | `.fos` | beta | file structure, data, diagnostics | shared with the New Vegas code, not tested on Fallout 3 saves |
+| Skyrim LE | `.ess` v9 | stable | overview, statistics, data | header (name, level, location, date, race, sex, experience), Misc Stats |
+| Skyrim SE / AE | `.ess` v12 (LZ4 / zlib) | stable | overview, statistics, data | same as Skyrim LE |
+| S.T.A.L.K.E.R.: Shadow of Chernobyl | `.sav` (original and OpenXRay) | beta, second main game | full (see below) | money, rank, reputation, health, items, tasks, info portions, stashes (see below) |
+| S.T.A.L.K.E.R.: Clear Sky | `.sav` (original and OpenXRay) | beta | overview, character, tasks, map, statistics, data | money, rank, reputation, health, items |
+| S.T.A.L.K.E.R.: Call of Pripyat | `.sav` / `.scop` (OpenXRay) | beta | same as Clear Sky; the player from `.player.ltx`; stashes | same as Clear Sky (for saves with `.player.ltx` — through it); giving stashes |
+| Vampire: The Masquerade – Bloodlines | `.sav` (original and Unofficial Patch) | beta | overview, character (attributes, abilities, disciplines), quests, inventory, experience, `G` variables, map entities, **maps of all 108 levels** | stats, experience, humanity, blood, item counts, `G` variables |
 
 ### Fallout: New Vegas
 
-Проверено на 38 настоящих сейвах (все DLC). Счётчики совпадают с собственной статистикой игры: открытые места, выполненные задания, вложенные очки навыков. Названия, карта и тексты заданий встроены в расширение, указывать папку игры не нужно (папка Data — только для модов).
+Tested on 38 real saves (all DLC). The counters match the game's own statistics: discovered locations, completed quests, spent skill points. Names, the map and quest texts are built into the extension; there is no need to point to the game folder (the Data folder is only for mods).
 
-Просмотр:
-- **Обзор:** скриншот, сводка, прогресс прохождения.
-- **Персонаж:** S.P.E.C.I.A.L., навыки, перки и черты, инвентарь, репутация, карма.
-- **Задания:**
-  - список с целями и испытаниями;
-  - дерево-блюпринт: связи заданий и граф стадий каждого задания с источниками (стадия, реплика в диалоге, скрипт).
-  - у каждого задания в списке — кнопка «Показать дерево»: сразу открывает его граф в дереве (так же у «Тени Чернобыля», «Чистого неба» и «Зова Припяти»).
-- **Карта Мохаве:** векторный рельеф (SVG — чёткий при любом увеличении), постройки при приближении, места (открытые / известные), цели заданий, позиция игрока.
-- **Карты мест:** ~460 планов — интерьеры (с разбивкой на этажи), города и миры DLC (Zion, Big MT, Divide, Strip, Freeside…). План собран из объектов игры: стены, двери, мебель, контейнеры, терминалы. Двери кликабельны и ведут в соседнее место; «Где игрок» открывает план того места, где сейчас персонаж.
-- **Хроника** между сейвами, **Статистика**, **Данные** (changeForms с поиском и hex-дампом), **Диагностика**.
+Viewing:
+- **Overview:** screenshot, summary, progress.
+- **Character:** S.P.E.C.I.A.L., skills, perks and traits, inventory, reputation, karma.
+- **Quests:**
+  - a list with objectives and challenges;
+  - a blueprint tree: links between quests and the stage graph of each quest with its sources (stage, dialogue line, script);
+  - every quest in the list has a "Show tree" button that opens its graph in the tree right away (the same in Shadow of Chernobyl, Clear Sky and Call of Pripyat).
+- **Mojave map:** vector relief (SVG — sharp at any zoom), buildings when zoomed in, locations (discovered / known), quest targets, the player's position.
+- **Location maps:** ~460 plans — interiors (split into floors), towns and DLC worlds (Zion, Big MT, Divide, Strip, Freeside…). A plan is built from the game's objects: walls, doors, furniture, containers, terminals. Doors are clickable and lead to the neighbouring location; "Where is the player" opens the plan of the place where the character is now.
+- **Chronicle** between saves, **Statistics**, **Data** (changeForms with search and a hex dump), **Diagnostics**.
 
-Правка — после сборки файл перечитывается, и каждое изменение сверяется:
-- **Персонаж:** S.P.E.C.I.A.L., навыки, карма, опыт, репутация (ползунки); имя (в том числе кириллицей) и пол; Misc Stats.
-- **Предметы:** количество; добавление игроку и напарникам, в том числе предметов из DLC (поиск, несколько сразу).
-- **Карта:** открытие мест.
-- **Задания:**
-  - отметка «выполнено»;
-  - прохождение по стадиям с выбором ветки или концовки — результат-скрипты стадий выполняются на данных сейва: стадии, цели, переменные, другие задания, опыт, карма, репутация, предметы;
-  - сброс задания.
-- Не переносятся (показываются в отчёте): команды, меняющие мир — Enable/Disable объектов, MoveTo, Kill, фракции.
-- Загрузку правленых сейвов в самой игре ещё нужно подтвердить; держите копию исходного сейва.
+Editing — after the build the file is read again and every change is verified:
+- **Character:** S.P.E.C.I.A.L., skills, karma, experience, reputation (sliders); name (Cyrillic too) and sex; Misc Stats.
+- **Items:** counts; adding items to the player and companions, DLC items included (search, several at once).
+- **Map:** discovering locations.
+- **Quests:**
+  - the "completed" mark;
+  - playing a quest through by stages with a choice of branch or ending — the stages' result scripts run on the save's data: stages, objectives, variables, other quests, experience, karma, reputation, items;
+  - resetting a quest.
+- Not carried over (listed in the report): commands that change the world — Enable/Disable of objects, MoveTo, Kill, factions.
+- Loading edited saves in the game itself still needs to be confirmed; keep a copy of the original save.
 
-Пока нет: найм и смена напарников, внешность персонажа, отмеченные навыки (+15).
+Not yet: hiring and switching companions, the character's appearance, tagged skills (+15).
 
-### S.T.A.L.K.E.R.: Тень Чернобыля
+### S.T.A.L.K.E.R.: Shadow of Chernobyl
 
-Проверено на 6 настоящих сейвах: оригинальная игра (версия объектов 118) и OpenXRay (128). Каждый из ~103 тыс. объектов и реестры игры читаются до последнего байта. Названия, тексты заданий, персонажи, группировки, уровни и рельеф карт встроены (русские тексты игры), папка игры не нужна.
+Tested on 6 real saves: the original game (object version 118) and OpenXRay (128). Each of the ~103 thousand objects and the game registries are read to the last byte. Names, quest texts, characters, factions, levels and map relief are built in (the game's Russian texts); the game folder is not needed.
 
-- **Обзор:** скриншот (.dds рядом с .sav), имя, локация, деньги, ранг, репутация, задания, убийства, груз; люди в Зоне по группировкам.
-- **Персонаж:** группировка, здоровье, ранг с порогами, репутация; инвентарь по видам с весом, ценой, состоянием и патронами; статистика убийств из КПК; энциклопедия; сложность, погода (в ЧН и ЗП — состояние погоды и эффект выброса) и переменные скриптов на игроке — счётчики и флаги заданий (в «Редакторе» числа и флаги правятся на месте; так же в ЧН и ЗП).
-- **Задания:**
-  - список: все задания с целями и их состоянием, активное задание, даты; сообщения КПК; инфопоршни (сюжетные отметки);
-  - дерево-блюпринт (библиотека [`blueprintsjs`](https://www.npmjs.com/package/blueprintsjs) из npm): обзор «какое задание ведёт к какому» и граф каждого задания — кто его выдаёт (диалог с NPC, скрипт, логика уровня), цели по порядку и инфопоршни, которыми они выполняются.
-- **Карта Зоны** (так же в «Чистом небе» и «Зове Припяти»): глобальная карта с рельефом каждого уровня и отметкой игрока; уровни (включая подземелья) — векторный рельеф (SVG) по сетке навигации ИИ: высоты горизонталями и светотенью, контуры зданий и препятствий, чёткие при любом увеличении; колесо — масштаб, перетаскивание — сдвиг, кнопки «+ / − / вся карта / к игроку». Многоэтажные подземелья (X-18, X-16, Саркофаг, бункер на Радаре, госпиталь в «Чистом небе», X8 в «Зове Припяти») разделены на этажи: выбор этажа над картой, открывается этаж игрока (или самый большой), значки с других этажей — бледные. Значки не растут при увеличении: люди по группировкам, погибшие (и кто убит игроком), мутанты, артефакты, метки КПК (тайники, цели заданий), переходы; по щелчку на NPC — что он сейчас делает (активная схема логики: ходит по маршруту, у костра, в засаде…), гулаг/смарт и файл логики.
-- **Тайники** (на вкладке «Карта»): все 215 тайников из менеджера тайников — не выдан / выдан, вещи на месте / опустошён; ящики на карте уровня, что тайник даёт и что сейчас лежит в ящике, чьи трупы его выдают.
-- **Правка:** деньги, ранг, репутация, здоровье (ползунки); количество предметов у игрока (меньше — лишние удаляются, больше — добавляются); добавление любых предметов игры (поиск, несколько сразу) — копия такого же предмета или предмета того же класса с нужной моделью, состояние 100 %, пачки полные; состояние и магазин оружия и брони; скорость времени; **задания** — выдать, выполнить, провалить, сбросить, выполнить / провалить / вернуть отдельную цель, добавить или убрать инфопоршень; **тайники** — выдать один, все на уровне или все в Зоне, как это делает игра: вещи в ящик (патроны — пачками), метка в КПК, отметка в менеджере тайников. Правка заданий идёт как в игре: инфопоршень выдаёт задание и выполняет цели, отменяет другие инфопоршни (`disable`), задание выполнено, когда выполнены все цели; перед сборкой показывается отчёт «что изменится». Скрипты уровней (спавн, смерть NPC, награды) при этом не срабатывают. После сборки файл перечитывается и каждое изменение сверяется. Загрузку в игре ещё нужно подтвердить.
+- **Overview:** screenshot (the .dds next to the .sav), name, location, money, rank, reputation, tasks, kills, carried weight; people in the Zone by faction.
+- **Character:** faction, health, rank with thresholds, reputation; inventory by kind with weight, price, condition and ammo; kill statistics from the PDA; encyclopedia; difficulty, weather (in Clear Sky and Call of Pripyat — the weather state and the emission effect) and script variables on the player — task counters and flags (in the "Editor" numbers and flags are edited in place; the same in Clear Sky and Call of Pripyat).
+- **Tasks:**
+  - list: all tasks with their objectives and state, the active task, dates; PDA messages; info portions (story marks);
+  - blueprint tree (the [`blueprintsjs`](https://www.npmjs.com/package/blueprintsjs) library from npm): an overview of which task leads to which and the graph of each task — who gives it (dialogue with an NPC, a script, level logic), the objectives in order and the info portions that complete them.
+- **Map of the Zone** (the same in Clear Sky and Call of Pripyat): a global map with the relief of every level and the player's mark; levels (underground ones included) — vector relief (SVG) from the AI navigation grid: heights as contour lines and shading, outlines of buildings and obstacles, sharp at any zoom; wheel — zoom, drag — pan, buttons "+ / − / whole map / to the player". Multi-storey undergrounds (X-18, X-16, the Sarcophagus, the bunker at the Radar, the hospital in Clear Sky, X8 in Call of Pripyat) are split into floors: the floor is chosen above the map, the player's floor (or the largest one) opens first, markers from other floors are pale. Markers do not grow with zoom: people by faction, the dead (and who was killed by the player), mutants, artefacts, PDA marks (stashes, task targets), level changers; clicking an NPC shows what it is doing now (the active logic scheme: walking a route, at a campfire, in ambush…), its gulag/smart terrain and logic file.
+- **Stashes** (on the "Map" tab): all 215 stashes of the stash manager — not given / given, items in place / emptied; boxes on the level map, what a stash gives and what lies in the box now, whose corpses give it out.
+- **Editing:** money, rank, reputation, health (sliders); item counts of the player (fewer — extra ones are removed, more — copies are added); adding any item of the game (search, several at once) — a copy of the same item or of an item of the same class with the right model, condition 100 %, full ammo boxes; condition and magazine of weapons and armour; time speed; **tasks** — give, complete, fail, reset, complete / fail / restore a single objective, add or remove an info portion; **stashes** — give one, all on the level or all in the Zone, the way the game does it: items into the box (ammo in boxes), a PDA mark, a flag in the stash manager. Tasks are edited the way the game does it: an info portion gives a task and completes objectives, cancels other info portions (`disable`), a task is completed when all its objectives are; a "what will change" report is shown before the build. Level scripts (spawning, NPC deaths, rewards) do not run. After the build the file is read again and every change is verified. Loading in the game still needs to be confirmed.
 
-### S.T.A.L.K.E.R.: Чистое небо и Зов Припяти
+### S.T.A.L.K.E.R.: Clear Sky and Call of Pripyat
 
-Общий движок X-Ray — код в `@gsrjs/stalker-soc`, для каждой игры свой встроенный набор данных (`cs.gsvpack`, `cop.gsvpack`: названия, персонажи, группировки, уровни, рельеф карт).
+The shared X-Ray engine — code in `@gsrjs/stalker-soc`, each game with its own built-in data pack (`cs.gsvpack`, `cop.gsvpack`: names, characters, factions, levels, map relief).
 
-- Проверено: «Чистое небо» — 8 сейвов (оригинал 1.5.10, объекты 124, и OpenXRay, 128), «Зов Припяти» — 17 сейвов OpenXRay (объекты 128 и 129). Все ~368 тыс. объектов и реестры читаются до последнего байта (кроме 4 объектов, у секции которых нет класса в конфигах).
-- Игра определяется по сейву: версия объектов и уровни, на которые ведут переходы.
-- Объекты 129 — сборка OpenXRay, которая не пишет в сейв то, что берётся из конфигов и спавна (формат восстановлен по сейвам). Игрока и инвентарь она хранит в `<сейв>.player.ltx` — откройте его вместе с сейвом. Правка персонажа (деньги, здоровье, ранг, репутация) и инвентаря (количество, новые предметы) для таких сейвов пишет новый `<сейв>_edited.player.ltx` рядом с сейвом (скачиваются оба файла; сам сейв не меняется, если в нём ничего не правили). Файл записывается так же, как его пишет движок, — без правок он совпадает с исходным байт в байт.
-- Тайники «Зова Припяти» (вкладка «Карта»): 141 тайник из `secrets.ltx` — состояние из менеджера тайников, вещи, которые в них лежат, место на карте; выдача — отметка в менеджере и метка в КПК (вещи в игре уже лежат на месте).
-- Тайники «Чистого неба» (вкладка «Карта», только просмотр): 301 тайник из `treasure_manager.ltx` — что даёт, что сейчас в ящике, место на карте; выданный узнаётся по метке на ящике. Менеджер тайников ЧН пишет в сейв только флаги в порядке обхода таблицы Lua без имён; порядок воспроизводится точно, но список тайников в сейвах отличается от конфигов, поэтому флаги к тайникам не привязать — опустошённый от невыданного не отличается, выдавать нельзя.
-- Статистика КПК «Чистого неба»: мутанты и люди подписаны по-русски («Слепой пёс, слабый», «Бандит · новичок»).
-- Задания — из реестра сейва (название, описание, состояние, даты) и из `task_manager.ltx` / `tm_*.ltx`: при каких инфопоршнях задание выполняется или проваливается, кто его выдаёт (логика уровня, скрипт). Дерево: обзор «какое задание ведёт к какому» и граф задания — источники выдачи, варианты выполнения и провала.
-- Правка заданий ЧН и ЗП — инфопоршнями, как их проверяет сама игра: «Выполнить» / «Провалить» или любой вариант из графа добавляет нужные инфопоршни (в реестр сейва или в `.player.ltx`), задание закрывает игра при загрузке — с наградой. Варианты со скриптовыми условиями (`=функция`) так не выполнить.
-- Выдача заданий «Зова Припяти» (0.28): любое задание из `task_manager.ltx`, которого нет в сейве, — так же, как его выдаёт игра: запись в менеджер заданий скриптов (данные игрока) и игровое задание в КПК (иконка, приоритет, сюжетное/дополнительное); инфопоршни из `on_init` задания добавляются, скриптовые действия при выдаче (подсказки, спавн) перечисляются в отчёте — их игра не выполнит. Заголовок, описание и метку на карте игра обновит сама после загрузки. В «Чистом небе» задания динамические (другой менеджер) — выдачи нет.
+- Tested: Clear Sky — 8 saves (original 1.5.10, objects 124, and OpenXRay, 128), Call of Pripyat — 17 OpenXRay saves (objects 128 and 129). All ~368 thousand objects and the registries are read to the last byte (except 4 objects whose section has no class in the configs).
+- The game is recognised from the save: the object version and the levels the level changers lead to.
+- Objects 129 — an OpenXRay build that does not write into the save what comes from the configs and the spawn (the format was recovered from saves). It keeps the player and the inventory in `<save>.player.ltx` — open it together with the save. Editing the character (money, health, rank, reputation) and the inventory (counts, new items) for such saves writes a new `<save>_edited.player.ltx` next to the save (both files are downloaded; the save itself does not change if nothing in it was edited). The file is written the way the engine writes it — without edits it matches the original byte for byte.
+- Call of Pripyat stashes ("Map" tab): 141 stashes from `secrets.ltx` — state from the stash manager, the items in them, place on the map; giving — a flag in the manager and a PDA mark (in the game the items already lie in place).
+- Clear Sky stashes ("Map" tab, view only): 301 stashes from `treasure_manager.ltx` — what a stash gives, what lies in the box now, place on the map; a given stash is recognised by the mark on its box. The Clear Sky stash manager writes into the save only flags, in the iteration order of a Lua table and without names; the order is reproduced exactly, but the list of stashes in the saves differs from the configs, so the flags cannot be tied to stashes — an emptied stash cannot be told from one not given, and stashes cannot be given.
+- Clear Sky PDA statistics: mutants and people are labelled in Russian ("Blind dog, weak", "Bandit · novice").
+- Tasks — from the save's registry (title, description, state, dates) and from `task_manager.ltx` / `tm_*.ltx`: on which info portions a task is completed or failed, who gives it (level logic, a script). Tree: an overview of which task leads to which and the task graph — where it is given, the ways to complete and to fail it.
+- Editing Clear Sky and Call of Pripyat tasks is done with info portions, the way the game itself checks them: "Complete" / "Fail" or any variant in the graph adds the needed info portions (to the save's registry or to `.player.ltx`), and the game closes the task on load — with the reward. Variants with script conditions (`=function`) cannot be completed this way.
+- Giving Call of Pripyat tasks (0.28): any task from `task_manager.ltx` that is not in the save — the same way the game gives it: an entry in the script task manager (player data) and a game task in the PDA (icon, priority, story/side); the info portions from the task's `on_init` are added, script actions on giving (tips, spawning) are listed in the report — the game will not run them. The game updates the title, description and map mark itself after loading. In Clear Sky tasks are dynamic (another manager) — there is no giving.
 
 ### Vampire: The Masquerade – Bloodlines (0.29)
 
-Код — `@gsrjs/vtmb`, встроенный набор `vtmb.gsvpack` (75 заданий с текстами стадий, 211 предметов, таблица опыта, названия карт и характеристик; английский — из `Vampire/pack101.vpk`, русский — из `Unofficial_Patch/vdata`). Сборка: `tools/vtmb-pack/build.ts <папка игры>`.
+Code — `@gsrjs/vtmb`, built-in pack `vtmb.gsvpack` (75 quests with stage texts, 211 items, the experience table, names of maps and stats; English from `Vampire/pack101.vpk`, Russian from `Unofficial_Patch/vdata`). Build: `tools/vtmb-pack/build.ts <game folder>`.
 
-- Формат: `.sav` — контейнер `JSAV` (таблица символов, заголовок с картой и временем, затем файлы карт `<карта>.HL1/.HL2/.HL3`, сжатые zlib кусками по 512 КБ). Показывается состояние текущей карты (`.HL1`): таблица символов — хеш-таблица Source на 16383 слота, таблица сущностей `ETABLE`, разделы Entities / EventQueue / Physics / AI / Python. Поля сущностей — блоки datamap по классам (`CBaseEntity` → … → `CHL2_Player`); поля со значением 0 игра не пишет.
-- Персонаж: атрибуты, умения и дисциплины (`m_iV…Base/Current[ v_… ]`), клан, опыт (свободные очки), человечность, кровь, здоровье; задания (`m_QuestList`: название и номер стадии по порядку в `quests_*.txt`), полученный опыт, особенности (клан, предыстория); инвентарь — предметы, у которых владелец игрок. Деньги в проверенных сейвах не найдены (поле с нулём не пишется) — покажутся, когда появятся.
-- **Карты (0.30)**: план каждого из 108 уровней (`vtmb-maps.gsvpack`, 0,4 МБ) собран из BSP игры (`tools/vtmb-pack/maps.py` — Python + numpy, на компьютере с игрой): грани с нормалью вверх растеризуются в сетку 16–32 единицы, этажи — срезы по пикам площади пола по высоте (слой = верхний пол не выше среза, нижние этажи тусклые), стены — вертикальные грани у среза; 3D-небо отсекается по сущностям. На карте — объекты из сейва (игрок, NPC, животные, предметы на земле, двери, компьютеры) с подробностями по щелчку и переходы `trigger_changelevel` (щелчок — открыть соседнюю карту). Список карт по районам: карты из сейва или все.
-- **Из ресурсов игры (0.31)**: описания предметов; клан и предыстория с описаниями (`clandoc000.txt`, `histories000.txt`); прочитанная почта — письма терминалов (`vdata/hackterminals`) по флагам `m_GlobalEmailFlags` (порядок писем у Unofficial Patch свой, поэтому тексты оригинала и UP хранятся отдельно); на карте у NPC — диалог (`m_iDialog`) и шаблон характеристик. На планах — следы моделей (статические пропы из lump `prps` и `prop_physics`/`prop_dynamic`; размеры — bbox из заголовка MDL v2531, @180/@192) и неровная земля по displacement-сеткам (набор карт 0,74 МБ).
-- Переменные сюжета `G.*` — словарь Python 2 (pickle протокола 0) в разделе Python; читается и пишется байт в байт.
-- Правка меняет только `.HL1` текущей карты: значения — на месте; отсутствующее поле (характеристика с нулём) дописывается в блок игрока с пересчётом таблицы сущностей, смещений разделов и размеров (символ добавляется в хеш-таблицу так же, как в игре); переменные `G` — перезаписью pickle. Остальные карты копируются без пересжатия. Проверено чтением на 7 сейвах (оригинал и Unofficial Patch); загрузку в игре ещё нужно подтвердить.
+- Format: `.sav` — a `JSAV` container (symbol table, header with the map and time, then the map files `<map>.HL1/.HL2/.HL3`, zlib-compressed in 512 KB chunks). The state of the current map (`.HL1`) is shown: the symbol table — a Source hash table of 16383 slots, the entity table `ETABLE`, the sections Entities / EventQueue / Physics / AI / Python. Entity fields are datamap blocks by class (`CBaseEntity` → … → `CHL2_Player`); the game does not write fields whose value is 0.
+- Character: attributes, abilities and disciplines (`m_iV…Base/Current[ v_… ]`), clan, experience (free points), humanity, blood, health; quests (`m_QuestList`: title and stage number in the order of `quests_*.txt`), experience gained, feats (clan, background); inventory — items owned by the player. Money was not found in the tested saves (a field with zero is not written) — it will show up once present.
+- **Maps (0.30)**: a plan of each of the 108 levels (`vtmb-maps.gsvpack`, 0.4 MB) built from the game's BSP (`tools/vtmb-pack/maps.py` — Python + numpy, on a computer with the game): faces with an upward normal are rasterised into a 16–32 unit grid, floors are slices at the peaks of floor area by height (a layer = the topmost floor not above the slice, lower floors dimmed), walls are vertical faces near the slice; the 3D sky is cut off by the entities. The map shows objects from the save (the player, NPCs, animals, items on the ground, doors, computers) with details on click and `trigger_changelevel` transitions (click — open the neighbouring map). The map list is grouped by district: maps from the save or all of them.
+- **From the game resources (0.31)**: item descriptions; clan and background with descriptions (`clandoc000.txt`, `histories000.txt`); read e-mail — terminal letters (`vdata/hackterminals`) by the `m_GlobalEmailFlags` flags (the Unofficial Patch has its own letter order, so the original and UP texts are kept separately); on the map, an NPC's dialogue (`m_iDialog`) and stat template. The plans show model footprints (static props from the `prps` lump and `prop_physics`/`prop_dynamic`; sizes — the bbox from the MDL v2531 header, @180/@192) and uneven ground from displacement grids (map pack 0.74 MB).
+- Story variables `G.*` — a Python 2 dictionary (pickle protocol 0) in the Python section; read and written byte for byte.
+- Editing changes only the `.HL1` of the current map: values in place; a missing field (a stat with zero) is appended to the player's block with the entity table, section offsets and sizes recalculated (the symbol is added to the hash table the same way the game does it); `G` variables — by rewriting the pickle. The other maps are copied without recompression. Tested by reading 7 saves (original and Unofficial Patch); loading in the game still needs to be confirmed.
 
-## Быстрый старт
+## Quick start
 
-Библиотека разбора сейвов — пакеты `@gsrjs/*` из npm (исходники — репозиторий gsr). Чтобы проверить неопубликованную правку библиотеки, подключите пакет из рабочей копии: `npm i ../gsr/packages/<пакет>` (после `npm run build` в gsr) или `npm pack`.
+The save parsing library is the `@gsrjs/*` packages from npm (sources — the gsr repository). To try an unpublished change of the library, install the package from a working copy: `npm i ../gsr/packages/<package>` (after `npm run build` in gsr) or `npm pack`.
 
 ```
 npm install
-npm run check        # типы, тесты расширения, сборка
-npm run dev          # apps/extension/dist/dev-chrome — загрузить как распакованное расширение
+npm run check        # types, extension tests, build
+npm run dev          # apps/extension/dist/dev-chrome — load as an unpacked extension
 ```
 
-Готовые архивы — `apps/extension/dist/gsv-chrome-<версия>.zip` и `gsv-firefox-<версия>.zip`.
+Ready archives — `apps/extension/dist/gsv-chrome-<version>.zip` and `gsv-firefox-<version>.zip`.
 
-## Документы
+## Documents
 
-- [docs/PLAN.md](docs/PLAN.md) — план развития: от просмотрщика к платформе версионирования сейвов.
-- В репозитории gsr: `docs/ARCHITECTURE.md` — пакеты, интерфейс модуля игры, модель документа, как добавить игру; `docs/VERSIONING.md` — хранение и версионирование.
+- [docs/PLAN.md](docs/PLAN.md) — the development plan: from a viewer to a save versioning platform.
+- In the gsr repository: `docs/ARCHITECTURE.md` — packages, the game module interface, the document model, how to add a game; `docs/VERSIONING.md` — storage and versioning.
