@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Game Save Viewer</title>
+<meta name="color-scheme" content="dark">
+<style>html,body{background:#1e2227}</style>
+<link rel="stylesheet" href="./src/viewer/viewer.css">
+</head>
+<body>
+<!-- стартовое окно: выбор игры -->
+<div id="start">
+  <div class="start-box">
+    <div class="start-tools"><select class="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option></select><button id="btnBack" hidden data-i="start.back" data-i-title="start.back.t" title="Вернуться к сейву без смены игры (Esc)">Назад к сейву ▸</button></div>
+    <h1>Game Save Viewer <small id="ver"></small></h1>
+    <p class="hint" data-i="start.intro">Выберите игру. Можно сразу перетащить в окно файл сохранения — игра определится сама.</p>
+    <input id="gameFilter" type="search" data-i-ph="start.search" placeholder="Поиск игры" autocomplete="off">
+    <div id="gameGrid"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header id="top">
+    <button id="btnGame" class="game" data-i-title="top.game.t" title="Сменить игру">◂ <span id="gameTitle"></span></button>
+    <div class="grp" role="tablist" id="tabs" data-i-aria="top.tabs" aria-label="Разделы">
+      <button class="seg on" role="tab" data-tab="overview" data-i="tab.overview">Обзор</button>
+      <button class="seg" role="tab" data-tab="character" data-i="tab.character">Персонаж</button>
+      <button class="seg" role="tab" data-tab="quests" data-i="tab.quests">Задания</button>
+      <button class="seg" role="tab" data-tab="map" data-i="tab.map">Карта</button>
+      <button class="seg" role="tab" data-tab="chronicle" data-i="tab.chronicle">Хроника</button>
+      <button class="seg" role="tab" data-tab="stats" data-i="tab.stats">Статистика</button>
+      <button class="seg" role="tab" data-tab="data" data-i="tab.data">Данные</button>
+      <button class="seg" role="tab" data-tab="edit" data-i="tab.edit">Редактор</button>
+      <button class="seg" role="tab" data-tab="diag" data-i="tab.diag">Диагностика</button>
+    </div>
+    <span class="spacer"></span>
+    <label class="enc" data-i-title="top.enc.t" title="Кодировка строк в сейве (имя, локация)"><span data-i="top.enc">Строки</span> <select id="selEnc"><option value="auto" data-i="enc.auto">авто</option><option value="utf-8">UTF-8</option><option value="windows-1251" data-i="enc.1251">windows-1251 (кириллица)</option><option value="windows-1252" data-i="enc.1252">windows-1252 (латиница)</option><option value="windows-1250" data-i="enc.1250">windows-1250 (Центр. Европа)</option></select></label>
+    <select class="lang" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option></select>
+    <button id="btnOpen" class="primary" data-i="top.open" data-i-title="top.open.t" title="Открыть файл сохранения (можно вместе со скриншотом .dds)">Открыть сейв…</button>
+  </header>
+
+  <aside id="left">
+    <h2 data-i="left.file">Файл</h2>
+    <div id="fileInfo" class="file muted" data-i="left.noFile">Сейв не открыт</div>
+    <p id="savesHint" class="hint"></p>
+    <h2 data-i="left.names">Файлы игры</h2>
+    <p class="hint" id="namesHint" data-i="left.names.t">Папка Data (или корень игры): из плагинов .esm/.esp берутся названия объектов и карта мира. Файлы читаются только здесь, в браузере.</p>
+    <div class="row" id="namesRow"><button id="btnNames" data-i="left.names.pick">Папка Data…</button><select id="selNameLang" aria-label="Language"></select></div>
+    <div id="namesStatus" class="hint"></div>
+    <div id="status" class="status" role="status"></div>
+  </aside>
+
+  <main id="main">
+    <div id="empty" class="empty">
+      <p data-i="empty.text">Откройте файл сохранения или перетащите его в окно.</p>
+      <button class="primary" id="btnOpen2" data-i="top.open">Открыть сейв…</button>
+    </div>
+    <section id="pane-overview" class="pane-tab" hidden></section>
+    <section id="pane-character" class="pane-tab" hidden></section>
+    <section id="pane-quests" class="pane-tab" hidden></section>
+    <section id="pane-map" class="pane-tab wide" hidden></section>
+    <section id="pane-chronicle" class="pane-tab" hidden></section>
+    <section id="pane-stats" class="pane-tab" hidden></section>
+    <section id="pane-data" class="pane-tab" hidden></section>
+    <section id="pane-edit" class="pane-tab" hidden></section>
+    <section id="pane-diag" class="pane-tab" hidden></section>
+  </main>
+</div>
+
+<div id="drop" data-i="drop">Отпустите файл сохранения</div>
+<input type="file" id="fileSave" hidden multiple accept=".ess,.fos,.sav,.scop,.dds,.bak">
+<input type="file" id="fileNames" hidden webkitdirectory multiple>
+<input type="file" id="fileEsm" hidden accept=".esm,.esp">
+<input type="file" id="fileSavesDir" hidden webkitdirectory multiple>
+<input type="file" id="fileSavesMany" hidden multiple>
+<script type="module" src="./src/viewer/main.ts"></script>
+</body>
+</html>

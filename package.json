@@ -1,0 +1,33 @@
+{
+  "name": "ext-gs",
+  "private": true,
+  "version": "0.31.1",
+  "description": "Game Save Viewer — браузерное расширение для Chrome/Firefox на библиотеке gsr (@gsrjs/* из npm)",
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "npm run build -w gsv-extension",
+    "dev": "npm run dev -w gsv-extension",
+    "dev:firefox": "npm run dev -w gsv-extension -- firefox",
+    "typecheck": "tsc -p apps/extension/tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:firefox": "npm run lint:firefox -w gsv-extension",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^22.10.0",
+    "jsdom": "^25.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vite-node": "^3.2.4",
+    "vitest": "^3.2.4"
+  },
+  "license": "MIT"
+}
