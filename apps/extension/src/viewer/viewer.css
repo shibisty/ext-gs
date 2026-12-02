@@ -462,3 +462,17 @@ ul.objectives{display:flex;flex-direction:column;gap:5px;margin:0}
 .soc-key.d3-key-hidden{border:1px dashed #e0453a;border-radius:50%}.soc-key.d3-key-npc{background:#e8c26a;border-radius:50%}
 .soc-key.d3-key-item{background:#6fd3c4;transform:rotate(45deg);border-radius:1px}.soc-key.d3-key-door{background:#8d6e63;border-radius:1px}
 .soc-key.d3-key-location{background:#cfd8dc;border-radius:1px}.soc-key.d3-key-exit{background:#c4384a;transform:rotate(45deg);border-radius:1px}
+
+/* ---------- карта Penumbra / Amnesia ---------- */
+.d3-level .hpl-item{fill:#6fd3c4;stroke:#000;stroke-width:.6;vector-effect:non-scaling-stroke}
+.d3-level .hpl-supply{fill:#7cc36a;stroke:#000;stroke-width:.6;vector-effect:non-scaling-stroke}
+.d3-level .hpl-key{fill:#f2c94c;stroke:#000;stroke-width:.6;vector-effect:non-scaling-stroke}
+.d3-level .hpl-note{fill:#e8e2d0;stroke:#000;stroke-width:.6;vector-effect:non-scaling-stroke}
+.d3-level .hpl-locked{fill:#c4384a;stroke:#000;stroke-width:.6;vector-effect:non-scaling-stroke}
+.d3-level .hpl-other{fill:#8a8f98}
+.d3-level .mk.hpl-inactive{opacity:.35}
+.soc-key.hpl-key-enemy{background:#e0453a;border-radius:50%}.soc-key.hpl-key-item{background:#6fd3c4;transform:rotate(45deg)}
+.soc-key.hpl-key-supply{background:#7cc36a;transform:rotate(45deg)}.soc-key.hpl-key-key{background:#f2c94c;transform:rotate(45deg)}
+.soc-key.hpl-key-note{background:#e8e2d0;transform:rotate(45deg)}.soc-key.hpl-key-door{background:#8d6e63}
+.soc-key.hpl-key-exit{background:#c4384a;transform:rotate(45deg)}.soc-key.hpl-key-other{background:#8a8f98;border-radius:50%}
+.soc-key.hpl-key-inactive{border:1px dashed #8a8f98}

@@ -1,7 +1,7 @@
 {
   "name": "gsv-extension",
   "private": true,
-  "version": "0.32.0",
+  "version": "0.33.0",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -10,10 +10,11 @@
   },
   "dependencies": {
     "@fontsource/oswald": "^5.3.0",
-    "@gsrjs/all": "^0.1.4",
+    "@gsrjs/all": "^0.1.5",
     "@gsrjs/core": "^0.1.3",
-    "@gsrjs/doom3": "^0.1.4",
+    "@gsrjs/doom3": "^0.1.5",
     "@gsrjs/fallout3": "^0.1.3",
+    "@gsrjs/hpl": "^0.1.4",
     "@gsrjs/stalker-soc": "^0.1.3",
     "@gsrjs/vtmb": "^0.1.3",
     "blueprintsjs": "^0.2.0"

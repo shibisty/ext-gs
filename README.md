@@ -4,7 +4,7 @@ View and edit game saves in the browser (an extension for Chrome / Firefox). Eve
 
 Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packages (one package per game), a separate repository `C:\OSPanel6\home\gsr` (since 28.11.2026; npm and JSR publishing lives there). The format notes below describe what the extension shows; the code and the build of the built-in data packs (`tools/*-pack`) are in gsr.
 
-## What works now (0.32.0, 2.12.2026)
+## What works now (0.33.0, 2.12.2026)
 
 | Game | Format | Status | Viewing | Editing |
 |---|---|---|---|---|
@@ -17,7 +17,9 @@ Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packa
 | S.T.A.L.K.E.R.: Call of Pripyat | `.sav` / `.scop` (OpenXRay) | beta | same as Clear Sky; the player from `.player.ltx`; stashes | same as Clear Sky (for saves with `.player.ltx` — through it); giving stashes |
 | Vampire: The Masquerade – Bloodlines | `.sav` (original and Unofficial Patch) | beta | overview, character (attributes, abilities, disciplines), quests, inventory, experience, `G` variables, map entities, **maps of all 108 levels** | stats, experience, humanity, blood, item counts, `G` variables |
 | Doom 3, Resurrection of Evil | `.save` + `.txt` | beta | overview, weapons, ammo, items, PDAs, object list, **level map** with the player, monsters, people, items, doors, places and the exit | — |
-| DOOM 3: BFG Edition | `GAME-…` folder (`gamedata.save`, `gamedata.strings`, `game.details`) | beta | overview, object list, level map (objects not yet checked on real saves) | — |
+| DOOM 3: BFG Edition | `GAME-…` folder (`gamedata.save`, `gamedata.strings`, `game.details`) | beta | overview, object list, level map with objects | — |
+| Penumbra: Overture, Black Plague, Requiem | `.sav` (HPL1 XML) | beta | overview, inventory, notes, tasks, variables, **level map** (Overture: plans of 25 levels) with objects of every visited map | health, power, items, variables, doors, enemies, pick up / add items |
+| Amnesia: The Dark Descent, A Machine for Pigs | `.sav` (HPL2 XML) | beta | overview, inventory, journal, variables, **level map** (37 + 16 level plans) with the current map objects | player values, items, variables, doors, enemies, pick up / add items, quests, notes |
 
 ### Fallout: New Vegas
 
@@ -92,6 +94,16 @@ Code — `@gsrjs/doom3` (≥ 0.1.4), built-in plans `doom3-maps.gsvpack` (0.8 MB
 - **Map tab**: a list of all maps (the save's map marked ●), floors as height cuts, walls; zoom and pan like the VTMB maps.
 - Objects come from the save's object stream: each entity record is found by its spawnArgs dictionary, then `idEntity::Save` is read up to `renderEntity` — the current position, view direction, health and the hidden flag. Layers: monsters (alive / killed / not spawned yet), people, items, doors, places (`info_location`), the level exit with a link to the next map. A click shows the class, name, health and model.
 - Checked on 3 real Doom 3 saves (Mars City, Mars City Underground). BFG Edition stores numbers big-endian and strings as offsets into `gamedata.strings`; this path is covered by synthetic tests only — a real BFG save is needed to confirm it.
+
+### Penumbra and Amnesia (0.33)
+
+Code — `@gsrjs/hpl` ≥ 0.1.4, `@gsrjs/penumbra-overture`, `@gsrjs/amnesia-tdd` ≥ 0.1.4. Built-in level plans: `amnesia-tdd-maps.gsvpack` (37 levels incl. Justine), `amnesia-amfp-maps.gsvpack` (16), `penumbra-overture-maps.gsvpack` (25); the geometry is loaded with the gmv loaders (`gmv/tools/hpl-plan.ts`) and rasterised by `gsr/tools/hpl-pack/maps.py`. The data packs carry an item catalog (`.ent` files and their placements on the maps) and, for Amnesia, the notes picked up on the maps.
+
+- **Map tab**: visited maps and every map of the game, floors as height cuts, walls; the player with the view direction, enemies, items, supplies, keys, notes, doors (locked in red), exits with a link to the next map. A click shows the object and its edits.
+- **Editing**: unlock / lock doors, disable enemies, pick up an item from the map into the inventory, add items from the catalog (Amnesia stacks potions and oil, tinderboxes and coins go to the player counters, like the game; Penumbra puts a new item into the first free slot), Amnesia quests "completed", missing journal notes; plus the player values, item counts and script variables as before. A structural edit inserts or removes XML nodes; the rest of the file stays byte for byte.
+- Checked on real saves: Amnesia TDD (5), A Machine for Pigs (4), Penumbra Overture (4), Black Plague (2), Requiem (1) — all open, the unchanged file is rebuilt byte for byte, door unlocking re-read correctly. Loading an edited save in the game itself is not confirmed yet.
+- Penumbra `mfGameTime` is garbage in many saves (5·10¹⁶, −0.000003) and is shown only when plausible. Black Plague and Requiem have no level plans or item catalog (the game is not installed).
+- DOOM 3 BFG: the state stream starts with the object count (no build number); checked on a real save — 1896 objects with the player, monsters and items on the plan.
 
 ## Quick start
 

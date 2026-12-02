@@ -28,6 +28,7 @@ import { renderStats } from './tabs/stats';
 import { renderSocCharacter, renderSocMap, socOf } from './tabs/soc';
 import { renderVtmbMap, vtmbOf } from './tabs/vtmb';
 import { idtech4Of, renderIdtechMap } from './tabs/idtech';
+import { hplMapOf, renderHplMap } from './tabs/hplmap';
 import { renderSocQuests } from './tabs/soctasks';
 
 const prefGet = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -146,7 +147,7 @@ function showDoc(): void {
   const g = game();
   $('fileInfo').textContent = doc ? t('file.info', { name: doc.fileName, size: (doc.fileSize / 1024).toFixed(0), format: doc.format }) : t('left.noFile');
   $('fileInfo').style.whiteSpace = 'pre-line';
-  const names = doc?.names, soc = socOf(doc), canMap = !!g?.map || !!soc?.data?.levels.length || !!vtmbOf(doc) || !!idtech4Of(doc);
+  const names = doc?.names, soc = socOf(doc), canMap = !!g?.map || !!soc?.data?.levels.length || !!vtmbOf(doc) || !!idtech4Of(doc) || !!hplMapOf(doc);
   $<HTMLButtonElement>('btnNames').disabled = !names && !g?.map;
   const sel = $<HTMLSelectElement>('selNameLang');
   sel.replaceChildren(...(names?.languages ?? []).map((l) => h('option', { value: l }, l)));
@@ -185,6 +186,7 @@ function renderTab(): void {
   else if (tab === 'character' && socOf(doc)) renderSocCharacter(root, doc!, socOf(doc)!);
   else if (tab === 'map' && vtmbOf(doc)) renderVtmbMap(root, doc!, vtmbOf(doc)!);
   else if (tab === 'map' && idtech4Of(doc)) renderIdtechMap(root, doc!, idtech4Of(doc)!);
+  else if (tab === 'map' && hplMapOf(doc)) renderHplMap(root, doc!, hplMapOf(doc)!, { openEditor: () => switchTab('edit'), status: (m) => setStatus(m) });
   else if (tab === 'map' && socOf(doc)) renderSocMap(root, socOf(doc)!, { doc: doc!, openEditor: () => switchTab('edit') });
   else if (tab === 'quests') renderQuests(root, doc!, { catalog: currentCatalog(g), map: currentMap(g), flow: packFlow(g), nameOf: (id) => nameOfId(g, id), openEditor: () => switchTab('edit'), pickData: () => fileNames.click(), showOnMap: (x, y) => { mapFocus = { x, y }; switchTab('map'); } });
   else if (tab === 'character') renderCharacter(root, doc!, { catalog: currentCatalog(g), busy: catalogBusy, pickData: () => fileNames.click() });
@@ -208,9 +210,10 @@ function renderTab(): void {
   else if (tab === 'edit') renderEdit(root, doc!, {
     // новые файлы сборки (например, .player.ltx) заменяют соседние файлы того же вида
     reopen: (bytes, name, extra = []) => registry.open({ name, bytes, companions: [...(input?.companions ?? []).filter((c) => !extra.some((x) => companionKind(x.name) === companionKind(c.name))), ...extra] }, gameId), status: (m, err) => setStatus(m, err),
-    nameOf: (id) => (socOf(doc) ? socAddableOf(doc)[id]?.name : nameOfId(g, id)),
+    nameOf: (id) => (socOf(doc) || addableOf(doc).length ? (socAddableOf(doc)[id] ?? addableOf(doc)[id])?.name : nameOfId(g, id)),
     maxOf: (id) => { const cat = currentCatalog(g); return cat ? catalogGet(cat, doc!.loadOrder, id)?.max : undefined; },
-    items: () => (socOf(doc) ? socAddableOf(doc).map((x) => ({ id: x.id, name: x.name, type: x.kind, value: x.cost, weight: x.weight, edid: x.section })) : editItems(currentCatalog(g), doc!.loadOrder ?? [])),
+    items: () => (socOf(doc) ? socAddableOf(doc).map((x) => ({ id: x.id, name: x.name, type: x.kind, value: x.cost, weight: x.weight, edid: x.section }))
+      : addableOf(doc).length ? addableOf(doc).map((x) => ({ id: x.id, name: x.name, type: x.kind, edid: x.section })) : editItems(currentCatalog(g), doc!.loadOrder ?? [])),
     places: () => {
       const map = currentMap(g);
       if (!map) return [];
@@ -222,6 +225,8 @@ function renderTab(): void {
 }
 
 /** Название объекта сейва: каталог, встроенные названия, маркеры карты. */
+/** Предметы, которые модуль игры умеет добавлять (doc.extra.addable: Penumbra, Amnesia). */
+const addableOf = (d: SaveDocument | null | undefined): { id: number; name: string; kind: string; section?: string }[] => ((d?.extra as { addable?: [] } | undefined)?.addable ?? []);
 const socAddableOf = (d: SaveDocument | null | undefined): { id: number; section: string; name: string; kind: string; cost?: number; weight?: number }[] => ((d?.extra as { socAddable?: [] } | undefined)?.socAddable ?? []);
 
 function nameOfId(g: SaveGame, id: number): string | undefined {
