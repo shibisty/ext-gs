@@ -450,3 +450,15 @@ ul.objectives{display:flex;flex-direction:column;gap:5px;margin:0}
 .soc-key.vtm-key-npc{background:#e8c26a;border-radius:50%}.soc-key.vtm-key-animal{background:#9e9e9e;border-radius:50%}
 .soc-key.vtm-key-item{background:#6fd3c4;transform:rotate(45deg);border-radius:1px}.soc-key.vtm-key-door{background:#8d6e63;border-radius:1px}
 .soc-key.vtm-key-hack{background:#64b5f6;border-radius:1px}.soc-key.vtm-key-change{background:#c4384a;transform:rotate(45deg);border-radius:1px}
+
+/* ---------- карта Doom 3 ---------- */
+.d3-level{background:#0b0c0e}
+.d3-level .d3-monster{fill:#e0453a;stroke:#000;stroke-width:.6;vector-effect:non-scaling-stroke}
+.d3-level .d3-hidden{fill:none;stroke:#e0453a;stroke-width:1.2;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+.d3-level .d3-dead{stroke:#8a8a8a;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.d3-level .d3-look{stroke:var(--accent);stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+.d3-level .d3-loc{fill:#cfd8dc;opacity:.75;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-opacity:.8;vector-effect:non-scaling-stroke;cursor:pointer;font-family:var(--font-ui,sans-serif)}
+.soc-key.d3-key-monster{background:#e0453a;border-radius:50%}.soc-key.d3-key-dead{background:#8a8a8a;border-radius:1px}
+.soc-key.d3-key-hidden{border:1px dashed #e0453a;border-radius:50%}.soc-key.d3-key-npc{background:#e8c26a;border-radius:50%}
+.soc-key.d3-key-item{background:#6fd3c4;transform:rotate(45deg);border-radius:1px}.soc-key.d3-key-door{background:#8d6e63;border-radius:1px}
+.soc-key.d3-key-location{background:#cfd8dc;border-radius:1px}.soc-key.d3-key-exit{background:#c4384a;transform:rotate(45deg);border-radius:1px}

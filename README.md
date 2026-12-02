@@ -4,7 +4,7 @@ View and edit game saves in the browser (an extension for Chrome / Firefox). Eve
 
 Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packages (one package per game), a separate repository `C:\OSPanel6\home\gsr` (since 28.11.2026; npm and JSR publishing lives there). The format notes below describe what the extension shows; the code and the build of the built-in data packs (`tools/*-pack`) are in gsr.
 
-## What works now (0.31.1, 28.11.2026)
+## What works now (0.32.0, 2.12.2026)
 
 | Game | Format | Status | Viewing | Editing |
 |---|---|---|---|---|
@@ -16,6 +16,8 @@ Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packa
 | S.T.A.L.K.E.R.: Clear Sky | `.sav` (original and OpenXRay) | beta | overview, character, tasks, map, statistics, data | money, rank, reputation, health, items |
 | S.T.A.L.K.E.R.: Call of Pripyat | `.sav` / `.scop` (OpenXRay) | beta | same as Clear Sky; the player from `.player.ltx`; stashes | same as Clear Sky (for saves with `.player.ltx` — through it); giving stashes |
 | Vampire: The Masquerade – Bloodlines | `.sav` (original and Unofficial Patch) | beta | overview, character (attributes, abilities, disciplines), quests, inventory, experience, `G` variables, map entities, **maps of all 108 levels** | stats, experience, humanity, blood, item counts, `G` variables |
+| Doom 3, Resurrection of Evil | `.save` + `.txt` | beta | overview, weapons, ammo, items, PDAs, object list, **level map** with the player, monsters, people, items, doors, places and the exit | — |
+| DOOM 3: BFG Edition | `GAME-…` folder (`gamedata.save`, `gamedata.strings`, `game.details`) | beta | overview, object list, level map (objects not yet checked on real saves) | — |
 
 ### Fallout: New Vegas
 
@@ -82,6 +84,14 @@ Code — `@gsrjs/vtmb`, built-in pack `vtmb.gsvpack` (75 quests with stage texts
 - **From the game resources (0.31)**: item descriptions; clan and background with descriptions (`clandoc000.txt`, `histories000.txt`); read e-mail — terminal letters (`vdata/hackterminals`) by the `m_GlobalEmailFlags` flags (the Unofficial Patch has its own letter order, so the original and UP texts are kept separately); on the map, an NPC's dialogue (`m_iDialog`) and stat template. The plans show model footprints (static props from the `prps` lump and `prop_physics`/`prop_dynamic`; sizes — the bbox from the MDL v2531 header, @180/@192) and uneven ground from displacement grids (map pack 0.74 MB).
 - Story variables `G.*` — a Python 2 dictionary (pickle protocol 0) in the Python section; read and written byte for byte.
 - Editing changes only the `.HL1` of the current map: values in place; a missing field (a stat with zero) is appended to the player's block with the entity table, section offsets and sizes recalculated (the symbol is added to the hash table the same way the game does it); `G` variables — by rewriting the pickle. The other maps are copied without recompression. Tested by reading 7 saves (original and Unofficial Patch); loading in the game still needs to be confirmed.
+
+### Doom 3 / DOOM 3: BFG Edition (0.32)
+
+Code — `@gsrjs/doom3` (≥ 0.1.4), built-in plans `doom3-maps.gsvpack` (0.8 MB, 47 maps: Doom 3, Resurrection of Evil, The Lost Mission), built by `tools/doom3-pack/maps.py` in gsr from the `.bproc` levels of DOOM 3: BFG Edition (Python + numpy, on a computer with the game; the rasteriser is the VTMB one).
+
+- **Map tab**: a list of all maps (the save's map marked ●), floors as height cuts, walls; zoom and pan like the VTMB maps.
+- Objects come from the save's object stream: each entity record is found by its spawnArgs dictionary, then `idEntity::Save` is read up to `renderEntity` — the current position, view direction, health and the hidden flag. Layers: monsters (alive / killed / not spawned yet), people, items, doors, places (`info_location`), the level exit with a link to the next map. A click shows the class, name, health and model.
+- Checked on 3 real Doom 3 saves (Mars City, Mars City Underground). BFG Edition stores numbers big-endian and strings as offsets into `gamedata.strings`; this path is covered by synthetic tests only — a real BFG save is needed to confirm it.
 
 ## Quick start
 

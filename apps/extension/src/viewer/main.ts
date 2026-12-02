@@ -27,6 +27,7 @@ import { renderOverview } from './tabs/overview';
 import { renderStats } from './tabs/stats';
 import { renderSocCharacter, renderSocMap, socOf } from './tabs/soc';
 import { renderVtmbMap, vtmbOf } from './tabs/vtmb';
+import { idtech4Of, renderIdtechMap } from './tabs/idtech';
 import { renderSocQuests } from './tabs/soctasks';
 
 const prefGet = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -145,7 +146,7 @@ function showDoc(): void {
   const g = game();
   $('fileInfo').textContent = doc ? t('file.info', { name: doc.fileName, size: (doc.fileSize / 1024).toFixed(0), format: doc.format }) : t('left.noFile');
   $('fileInfo').style.whiteSpace = 'pre-line';
-  const names = doc?.names, soc = socOf(doc), canMap = !!g?.map || !!soc?.data?.levels.length || !!vtmbOf(doc);
+  const names = doc?.names, soc = socOf(doc), canMap = !!g?.map || !!soc?.data?.levels.length || !!vtmbOf(doc) || !!idtech4Of(doc);
   $<HTMLButtonElement>('btnNames').disabled = !names && !g?.map;
   const sel = $<HTMLSelectElement>('selNameLang');
   sel.replaceChildren(...(names?.languages ?? []).map((l) => h('option', { value: l }, l)));
@@ -183,6 +184,7 @@ function renderTab(): void {
   else if (tab === 'quests' && socOf(doc)) renderSocQuests(root, doc!, socOf(doc)!, { openEditor: () => switchTab('edit') });
   else if (tab === 'character' && socOf(doc)) renderSocCharacter(root, doc!, socOf(doc)!);
   else if (tab === 'map' && vtmbOf(doc)) renderVtmbMap(root, doc!, vtmbOf(doc)!);
+  else if (tab === 'map' && idtech4Of(doc)) renderIdtechMap(root, doc!, idtech4Of(doc)!);
   else if (tab === 'map' && socOf(doc)) renderSocMap(root, socOf(doc)!, { doc: doc!, openEditor: () => switchTab('edit') });
   else if (tab === 'quests') renderQuests(root, doc!, { catalog: currentCatalog(g), map: currentMap(g), flow: packFlow(g), nameOf: (id) => nameOfId(g, id), openEditor: () => switchTab('edit'), pickData: () => fileNames.click(), showOnMap: (x, y) => { mapFocus = { x, y }; switchTab('map'); } });
   else if (tab === 'character') renderCharacter(root, doc!, { catalog: currentCatalog(g), busy: catalogBusy, pickData: () => fileNames.click() });
