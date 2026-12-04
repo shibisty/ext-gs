@@ -29,6 +29,7 @@ import { renderSocCharacter, renderSocMap, socOf } from './tabs/soc';
 import { renderVtmbMap, vtmbOf } from './tabs/vtmb';
 import { idtech4Of, renderIdtechMap } from './tabs/idtech';
 import { hplMapOf, renderHplMap } from './tabs/hplmap';
+import { doomMapOf, renderDoomMap } from './tabs/doommap';
 import { renderSocQuests } from './tabs/soctasks';
 
 const prefGet = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -103,7 +104,8 @@ const companionKind = (name: string) => name.match(/(\.[a-z]+\.ltx|\.[a-z0-9]+)$
 
 // ---------- открытие ----------
 async function openFiles(files: File[]): Promise<void> {
-  const main = files.find((f) => !/\.(dds|ltx)$/i.test(f.name)) ?? files[0];
+  // слот Quake II: главный — game.ssv (текущая карта берётся из server.ssv)
+  const main = files.find((f) => /^game\.ssv$/i.test(f.name)) ?? files.find((f) => !/\.(dds|ltx)$/i.test(f.name)) ?? files[0];
   if (!main) return;
   const companions = await Promise.all(files.filter((f) => f !== main).map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
   await openInput({ name: main.name, bytes: new Uint8Array(await main.arrayBuffer()), companions });
@@ -147,7 +149,7 @@ function showDoc(): void {
   const g = game();
   $('fileInfo').textContent = doc ? t('file.info', { name: doc.fileName, size: (doc.fileSize / 1024).toFixed(0), format: doc.format }) : t('left.noFile');
   $('fileInfo').style.whiteSpace = 'pre-line';
-  const names = doc?.names, soc = socOf(doc), canMap = !!g?.map || !!soc?.data?.levels.length || !!vtmbOf(doc) || !!idtech4Of(doc) || !!hplMapOf(doc);
+  const names = doc?.names, soc = socOf(doc), canMap = !!g?.map || !!soc?.data?.levels.length || !!vtmbOf(doc) || !!idtech4Of(doc) || !!hplMapOf(doc) || !!doomMapOf(doc);
   $<HTMLButtonElement>('btnNames').disabled = !names && !g?.map;
   const sel = $<HTMLSelectElement>('selNameLang');
   sel.replaceChildren(...(names?.languages ?? []).map((l) => h('option', { value: l }, l)));
@@ -186,6 +188,7 @@ function renderTab(): void {
   else if (tab === 'character' && socOf(doc)) renderSocCharacter(root, doc!, socOf(doc)!);
   else if (tab === 'map' && vtmbOf(doc)) renderVtmbMap(root, doc!, vtmbOf(doc)!);
   else if (tab === 'map' && idtech4Of(doc)) renderIdtechMap(root, doc!, idtech4Of(doc)!);
+  else if (tab === 'map' && doomMapOf(doc)) renderDoomMap(root, doc!, doomMapOf(doc)!, { openEditor: () => switchTab('edit'), status: (m) => setStatus(m) });
   else if (tab === 'map' && hplMapOf(doc)) renderHplMap(root, doc!, hplMapOf(doc)!, { openEditor: () => switchTab('edit'), status: (m) => setStatus(m) });
   else if (tab === 'map' && socOf(doc)) renderSocMap(root, socOf(doc)!, { doc: doc!, openEditor: () => switchTab('edit') });
   else if (tab === 'quests') renderQuests(root, doc!, { catalog: currentCatalog(g), map: currentMap(g), flow: packFlow(g), nameOf: (id) => nameOfId(g, id), openEditor: () => switchTab('edit'), pickData: () => fileNames.click(), showOnMap: (x, y) => { mapFocus = { x, y }; switchTab('map'); } });
@@ -208,8 +211,8 @@ function renderTab(): void {
   else if (tab === 'stats') renderStats(root, doc!);
   else if (tab === 'data') renderData(root, doc!);
   else if (tab === 'edit') renderEdit(root, doc!, {
-    // новые файлы сборки (например, .player.ltx) заменяют соседние файлы того же вида
-    reopen: (bytes, name, extra = []) => registry.open({ name, bytes, companions: [...(input?.companions ?? []).filter((c) => !extra.some((x) => companionKind(x.name) === companionKind(c.name))), ...extra] }, gameId), status: (m, err) => setStatus(m, err),
+    // новые файлы сборки заменяют соседние: с тем же именем (файлы слота Quake II) или того же составного вида (.player.ltx, .dds)
+    reopen: (bytes, name, extra = []) => registry.open({ name, bytes, companions: [...(input?.companions ?? []).filter((c) => !extra.some((x) => x.name.toLowerCase() === c.name.toLowerCase() || (/^\.[a-z]+\.ltx$|^\.dds$/.test(companionKind(x.name)) && companionKind(x.name) === companionKind(c.name)))), ...extra] }, gameId), status: (m, err) => setStatus(m, err),
     nameOf: (id) => (socOf(doc) || addableOf(doc).length ? (socAddableOf(doc)[id] ?? addableOf(doc)[id])?.name : nameOfId(g, id)),
     maxOf: (id) => { const cat = currentCatalog(g); return cat ? catalogGet(cat, doc!.loadOrder, id)?.max : undefined; },
     items: () => (socOf(doc) ? socAddableOf(doc).map((x) => ({ id: x.id, name: x.name, type: x.kind, value: x.cost, weight: x.weight, edid: x.section }))

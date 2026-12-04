@@ -1,13 +1,17 @@
-// Вкладка «Карта» для Penumbra и Amnesia: план уровня из встроенного набора игры (@gsrjs/<игра> <игра>-maps.gsvpack —
-// срезы по высоте, стены), объекты из сейва (игрок со взглядом, враги, предметы, записки, ключи, двери, переходы).
-// По щелчку — подробности и правка объекта (отпереть дверь, выключить врага, подобрать предмет): поля doc.edit,
-// собираются во вкладке «Редактор».
+// Вкладка «Карта» для Penumbra, Amnesia, Quake и Quake II: план уровня из встроенного набора игры (@gsrjs/<игра>
+// <игра>-maps.gsvpack — срезы по высоте, стены), объекты из сейва (игрок со взглядом, враги, предметы, записки, ключи,
+// двери, переходы). По щелчку — подробности и правка объекта (отпереть дверь, убрать врага, подобрать предмет,
+// перенести к нему игрока): поля doc.edit, собираются во вкладке «Редактор». doc.extra.hplMap (HPL, Y вверх)
+// или doc.extra.quakeMap (Quake, Z вверх — та же форма с zUp).
 import type { SaveDocument } from '@gsrjs/core';
 import { hplLayer, hplLayerZ, hplLevelOf, hplToPlan, type HplMapExtra, type HplMapInfo, type HplMapObject, type HplMaps, type HplObjectKind } from '@gsrjs/hpl';
 import { h } from '../dom';
 import { t } from '../i18n';
 
-export const hplMapOf = (doc: SaveDocument | null | undefined): HplMapExtra | null => (doc?.extra as { hplMap?: HplMapExtra } | undefined)?.hplMap ?? null;
+export const hplMapOf = (doc: SaveDocument | null | undefined): HplMapExtra | null => {
+  const e = doc?.extra as { hplMap?: HplMapExtra; quakeMap?: HplMapExtra } | undefined;
+  return e?.hplMap ?? e?.quakeMap ?? null;
+};
 
 type LayerKey = Exclude<HplObjectKind, 'player'> | 'inactive';
 let layers: Record<LayerKey, boolean> = { enemy: true, item: true, supply: true, note: true, key: true, door: true, exit: true, other: false, inactive: false };
@@ -46,7 +50,7 @@ function draw(root: HTMLElement, doc: SaveDocument, x: HplMapExtra, maps: HplMap
     !maps ? h('p.hint', {}, t('hpl.noPack')) : null);
 
   // ---- границы плана: из набора или по объектам
-  const P = (p: readonly number[]) => hplToPlan({ scale }, p);
+  const P = (p: readonly number[]) => hplToPlan({ scale }, p, x.zUp);
   let x0: number, y1: number, W: number, H: number;
   if (info) { x0 = info.x0; y1 = info.y1; W = info.cols * info.cell; H = info.rows * info.cell; }
   else {
@@ -109,9 +113,12 @@ function draw(root: HTMLElement, doc: SaveDocument, x: HplMapExtra, maps: HplMap
           opts.status(t('hpl.editQueued'));
         } }), e.label);
       }),
-      o.edits?.length ? h('div', {}, h('button.linklike', { type: 'button', onclick: () => opts.openEditor() }, t('hpl.toEditor'))) : '',
+      x.teleport && o.stand && m ? h('div', {}, h('button.linklike', { type: 'button', onclick: () => {
+        try { x.teleport!.forEach((k, i) => m.set(k, o.stand![i]!)); opts.status(t('hpl.teleportQueued')); } catch (err) { opts.status(String((err as Error).message ?? err)); }
+      } }, t('hpl.teleport'))) : '',
+      o.edits?.length || (x.teleport && o.stand) ? h('div', {}, h('button.linklike', { type: 'button', onclick: () => opts.openEditor() }, t('hpl.toEditor'))) : '',
       o.file ? h('div.mono.small.muted', {}, o.file) : '',
-      h('div.mono.small.muted', {}, o.pos.map((v) => v.toFixed(2)).join(', ')));
+      h('div.mono.small.muted', {}, o.pos.map((v) => v.toFixed(x.zUp ? 0 : 2)).join(', ')));
   };
   const shape = (o: HplMapObject, r: number): SVGElement => {
     switch (o.kind) {

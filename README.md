@@ -16,10 +16,13 @@ Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packa
 | S.T.A.L.K.E.R.: Clear Sky | `.sav` (original and OpenXRay) | beta | overview, character, tasks, map, statistics, data | money, rank, reputation, health, items |
 | S.T.A.L.K.E.R.: Call of Pripyat | `.sav` / `.scop` (OpenXRay) | beta | same as Clear Sky; the player from `.player.ltx`; stashes | same as Clear Sky (for saves with `.player.ltx` — through it); giving stashes |
 | Vampire: The Masquerade – Bloodlines | `.sav` (original and Unofficial Patch) | beta | overview, character (attributes, abilities, disciplines), quests, inventory, experience, `G` variables, map entities, **maps of all 108 levels** | stats, experience, humanity, blood, item counts, `G` variables |
-| Doom 3, Resurrection of Evil | `.save` + `.txt` | beta | overview, weapons, ammo, items, PDAs, object list, **level map** with the player, monsters, people, items, doors, places and the exit | — |
+| Doom 3, Resurrection of Evil | `.save` + `.txt` | beta | overview, weapons, ammo, items, PDAs, object list, **level map** with the player, monsters, people, items, doors, places and the exit (RoE too) | — |
 | DOOM 3: BFG Edition | `GAME-…` folder (`gamedata.save`, `gamedata.strings`, `game.details`) | beta | overview, object list, level map with objects | — |
 | Penumbra: Overture, Black Plague, Requiem | `.sav` (HPL1 XML) | beta | overview, inventory, notes, tasks, variables, **level map** (Overture: plans of 25 levels) with objects of every visited map | health, power, items, variables, doors, enemies, pick up / add items |
 | Amnesia: The Dark Descent, A Machine for Pigs | `.sav` (HPL2 XML) | beta | overview, inventory, journal, variables, **level map** (37 + 16 level plans) with the current map objects | player values, items, variables, doors, enemies, pick up / add items, quests, notes |
+| Quake (id1, Scourge of Armagon, Dissolution of Eternity, Dimension of the Past) | `.sav` (text v5) | beta | overview, equipment, ammo, globals, entities, **level map** (79 level plans) with monsters, items, keys, doors, exits | player, items, skill, runes, position; remove monsters / items, pick up, unlock doors |
+| Quake II (base game, The Reckoning, Ground Zero) | save slot: `game.ssv`, `server.ssv`, `<map>.sav` | beta | overview, inventory, help computer, entities, **level map** (72 level plans) with objects of every map in the slot | inventory, health, skill, position; remove monsters / items, pick up |
+| The Ultimate Doom, Doom II, Final Doom, NRFTL, Master Levels | `.dsg` (DOS v1.9, Doom Legacy 1.3x) | beta | overview, weapons, ammo, keys, monsters, things, **level map** like the automap (seen lines, monsters, items, keys, key doors, exits) | player, weapons, ammo, keys, skill, position; remove monsters / items, pick up, unlock key doors |
 
 ### Fallout: New Vegas
 
@@ -104,6 +107,25 @@ Code — `@gsrjs/hpl` ≥ 0.1.4, `@gsrjs/penumbra-overture`, `@gsrjs/amnesia-tdd
 - Checked on real saves: Amnesia TDD (5), A Machine for Pigs (4), Penumbra Overture (4), Black Plague (2), Requiem (1) — all open, the unchanged file is rebuilt byte for byte, door unlocking re-read correctly. Loading an edited save in the game itself is not confirmed yet.
 - Penumbra `mfGameTime` is garbage in many saves (5·10¹⁶, −0.000003) and is shown only when plausible. Black Plague and Requiem have no level plans or item catalog (the game is not installed).
 - DOOM 3 BFG: the state stream starts with the object count (no build number); checked on a real save — 1896 objects with the player, monsters and items on the plan.
+
+### Doom, Doom II and Doom 3: Resurrection of Evil (0.35)
+
+Code — `@gsrjs/doom` / `@gsrjs/doom2` ≥ 0.1.4, `@gsrjs/doom3` ≥ 0.1.6. Built-in `doom-maps.gsvpack` (1.9 MB, 162 maps): the geometry of DOOM.WAD, DOOM2.WAD, TNT.WAD, PLUTONIA.WAD, NERVE.WAD and the 20 Master Levels WADs, taken by `gsr/tools/doom-maps/maps.py`.
+
+- **Map tab** (new `tabs/doommap.ts`, vector): the map lines as in the game automap — walls, steps, ceiling changes, key doors in their key colour, exits; the lines the player has seen (ML_MAPPED in the save) are bright, the rest dim (can be hidden). The player with the view direction, monsters (killed ones greyed), items, supplies, keys, key doors and exits; a click gives the edits.
+- **Editing**: remove a monster or an item, "remove all living monsters", pick an item up (it is put where the player stands — the game picks it up on the first step), unlock a key door (the line becomes the same door without a key), move the player to an item or a teleport destination.
+- **Doom Legacy 1.3x saves** (the test saves from pcsavegames are Legacy 1.32, «version 132»): read and edited — health, armor, weapons, backpack, ammo and limits, skill, objects. The format was worked out from those saves (all three parse to the end marker and rebuild byte for byte); moving doors, lifts and floors in a Legacy save are not decoded yet (such a save will not open).
+- **Doom 3: Resurrection of Evil**: level objects now load (RoE writes the _D3XP fields in idEntity::Save, like BFG): Phobos Labs Sector 1 — 2014 objects, 53 monsters, 46 items; the RoE level plans were already in the set.
+- The DOOM + DOOM II re-release (KEX, `rerelease/`) and the Unity DOOM II use other save formats and are not supported.
+
+### Quake and Quake II (0.34)
+
+Code — `@gsrjs/quake`, `@gsrjs/quake2` ≥ 0.1.4 (the map tab is shared with Penumbra and Amnesia: `doc.extra.quakeMap` has the same shape with Z up). Built-in plans: `quake-maps.gsvpack` (0.9 MB, 79 maps: id1 from the 2021 re-release, hipnotic, rogue, dopa) and `quake2-maps.gsvpack` (0.9 MB, 72 maps: baseq2, xatrix, rogue), built by `gsr/tools/quake-pack/maps.py` straight from the `.pak` files (BSP v29 / BSP2 / IBSP v38, the VTMB rasteriser). Deathmatch maps are left out; maps sharing a name (`start` of id1, hipnotic, rogue, dopa) are told apart by the level title.
+
+- **Map tab**: the player with the view direction, monsters (dead ones greyed), items, supplies, keys, doors (key-locked in red), exits with a link to the target map, teleports. Quake II shows every map of the slot (`<map>.sav`) as a visited map; the current one comes from `server.ssv`.
+- **Editing** (from the map or the editor's "Flags & actions"): remove a monster or an item; *pick up* — the item is moved into the player and the game itself applies it on the first frame (ammo limits, keys, messages, triggers); unlock a key door (Quake); "remove all living monsters"; *move the player here* for items and teleport destinations. Quake II keeps these in different slot files: the editor saves every changed file under its own name (`game.ssv`, `<map>.sav`) — put them into the slot folder together; open the whole slot (all files) so the map and the position edit work.
+- The editor's checkbox section is now called "Flags & actions" for every game except Fallout (it was always "Quests" with the Fallout warning).
+- Checked on real saves: Quake `e4m4` (315 objects), Quake II slot `mine1…mine3, mintro` (4 maps): all read, the unchanged Quake file is rebuilt byte for byte. Loading the edited saves in the games is not confirmed yet. The Quake II 2023 re-release (`rerelease/`) uses another save format and is not supported; Dimension of the Machine (`mg1`, pak 497 MB) has no plans yet.
 
 ## Quick start
 

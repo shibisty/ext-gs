@@ -32,6 +32,8 @@ export function renderEdit(root: HTMLElement, doc: SaveDocument, ctx: EditContex
   const count = h('span.muted'), ops = h('div'), body = h('div');
   const q = h('input', { type: 'search', placeholder: t('edit.filter'), autocomplete: 'off' });
   q.style.maxWidth = '220px';
+  // флажки — задания (Fallout: у поля есть ref записи QUST) или флажки и действия над объектами (двери, монстры, предметы)
+  const questLike = !!m.quests || m.fields().some((f) => f.kind === 'bool' && f.ref !== undefined);
   const nChanges = () => m.dirty().length + (m.additions?.list().length ?? 0) + (m.markers?.changed().size ?? 0) + (m.quests?.list().length ?? 0) + (m.pending?.count() ?? 0);
   const updateCount = () => { count.textContent = t('edit.changed', { n: nChanges() }); };
   const nameOf = (id: number) => ctx.nameOf?.(id) ?? `0x${id.toString(16).toUpperCase().padStart(8, '0')}`;
@@ -141,7 +143,7 @@ export function renderEdit(root: HTMLElement, doc: SaveDocument, ctx: EditContex
     const planned = opsList.length ? h('div.block', {}, h('h3', {}, t('edit.questOps', { n: opsList.length })), h('p.hint', {}, t('edit.questOpsHint')),
       h('ul.plain.pending', {}, ...opsList.map((o, i) => h('li', {}, h('b', {}, nameOf(o.quest)), ' — ', o.reset ? t('edit.questReset') : t('edit.questStages', { s: o.stages.join(', ') }), ' ',
         h('button.linklike', { type: 'button', onclick: () => { qm!.remove(i); quests(); updateCount(); } }, t('edit.remove')))))) : null;
-    body.replaceChildren(...(planned ? [planned] : []), h('div.block.warn-block', {}, h('p', {}, t(qm ? 'edit.questsTree' : 'edit.questsWarn'))), ...groupsOf(list));
+    body.replaceChildren(...(planned ? [planned] : []), h('div.block.warn-block', {}, h('p', {}, t(qm ? 'edit.questsTree' : questLike ? 'edit.questsWarn' : 'edit.flagsHint'))), ...groupsOf(list));
   };
 
   const items = () => {
@@ -224,7 +226,7 @@ export function renderEdit(root: HTMLElement, doc: SaveDocument, ctx: EditContex
   if (!sections.find((x) => x.id === section)?.on) section = 'values';
   const nav = h('div.seg-row', { role: 'tablist' });
   const draw = () => {
-    nav.replaceChildren(...sections.filter((x) => x.on).map((x) => h('button.seg', { type: 'button', role: 'tab', class: x.id === section ? 'on' : '', 'aria-selected': String(x.id === section), onclick: () => { section = x.id; draw(); } }, t(`edit.sec.${x.id}`))));
+    nav.replaceChildren(...sections.filter((x) => x.on).map((x) => h('button.seg', { type: 'button', role: 'tab', class: x.id === section ? 'on' : '', 'aria-selected': String(x.id === section), onclick: () => { section = x.id; draw(); } }, t(x.id === 'quests' && !questLike ? 'edit.sec.flags' : `edit.sec.${x.id}`))));
     ({ values, items, places, quests })[section]();
   };
   q.oninput = draw;

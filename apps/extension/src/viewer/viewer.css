@@ -476,3 +476,15 @@ ul.objectives{display:flex;flex-direction:column;gap:5px;margin:0}
 .soc-key.hpl-key-note{background:#e8e2d0;transform:rotate(45deg)}.soc-key.hpl-key-door{background:#8d6e63}
 .soc-key.hpl-key-exit{background:#c4384a;transform:rotate(45deg)}.soc-key.hpl-key-other{background:#8a8f98;border-radius:50%}
 .soc-key.hpl-key-inactive{border:1px dashed #8a8f98}
+
+/* Doom: план карты как автокарта */
+.dm-level .dm-line{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;pointer-events:none}
+.dm-level .dm-wall{stroke:#e6e1d6;stroke-width:1.6}
+.dm-level .dm-step{stroke:#b08a5a;stroke-width:1.1}
+.dm-level .dm-ceil{stroke:#d9c36a;stroke-width:1}
+.dm-level .dm-flat{stroke:#5f6670;stroke-width:.7}
+.dm-level .dm-exit{stroke:#e0453a;stroke-width:2.4}
+.dm-level .dm-key-blue{stroke:#4a7bd6;stroke-width:2.6}.dm-level .dm-key-yellow{stroke:#e8c547;stroke-width:2.6}.dm-level .dm-key-red{stroke:#d64545;stroke-width:2.6}
+.dm-level .dm-unseen{opacity:.32}
+.dm-level .dm-doormk{stroke:#000;stroke-width:.6;vector-effect:non-scaling-stroke}
+.soc-key.dm-key-unseen{background:#5f6670;opacity:.5;border-radius:1px}
