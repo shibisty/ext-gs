@@ -8,7 +8,7 @@ import { DICTS } from '../src/viewer/i18n';
 
 const root = resolve(__dirname, '..');
 const view = resolve(root, 'src/viewer');
-const codeFiles = ['main.ts', 'start.ts', 'drop.ts', 'dom.ts', ...readdirSync(resolve(view, 'tabs')).map((f) => `tabs/${f}`)];
+const codeFiles = ['main.ts', 'start.ts', 'drop.ts', 'dom.ts', 'a11y.ts', 'a11y-dialog.ts', 'tour.ts', ...readdirSync(resolve(view, 'tabs')).map((f) => `tabs/${f}`)];
 
 describe('языки интерфейса', () => {
   it('русский и английский словари — одинаковые ключи, без пустых строк', () => {

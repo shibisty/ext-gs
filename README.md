@@ -2,9 +2,30 @@
 
 View and edit game saves in the browser (an extension for Chrome / Firefox). Everything runs locally; files are never sent anywhere.
 
-Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packages (one package per game), a separate repository `C:\OSPanel6\home\gsr` (since 28.11.2026; npm and JSR publishing lives there). The format notes below describe what the extension shows; the code and the build of the built-in data packs (`tools/*-pack`) are in gsr.
+Saves are parsed by the **gsr (Game Save Reader)** library, the `@gsrjs/*` packages (one package per game), a separate repository `C:\OSPanel6\home\npm\gsr` (since 28.11.2026; npm and JSR publishing lives there). The format notes below describe what the extension shows; the code and the build of the built-in data packs (`tools/*-pack`) are in gsr.
 
-## What works now (0.33.0, 2.12.2026)
+## Screenshots
+
+| | |
+|---|---|
+| ![Choosing a game](docs/screenshots/start.png) **Start screen** — pick a game or just drop a save onto the window. | ![Welcome and accessibility](docs/screenshots/welcome-accessibility.png) **First run** — accessibility settings come first, then a tour of the window. |
+| ![Tour](docs/screenshots/tour.png) **Window tour** — each part of the window is highlighted and explained (→ / ← / Esc). | ![High contrast](docs/screenshots/accessibility-high-contrast.png) **Accessibility** — larger text, high contrast, readable font, visible focus ring. |
+| ![Fallout: New Vegas overview](docs/screenshots/fnv-overview.png) **Fallout: New Vegas — overview**: screenshot from the save, summary, statistics. | ![Fallout: New Vegas character](docs/screenshots/fnv-character.png) **Character**: S.P.E.C.I.A.L., limbs, skills, perks, inventory. |
+| ![Fallout: New Vegas quests](docs/screenshots/fnv-quests.png) **Quests** with objectives and the blueprint tree. | ![Mojave map](docs/screenshots/fnv-map.png) **Mojave map**: discovered locations, quest targets, the player. |
+| ![Editor](docs/screenshots/fnv-editor.png) **Editor**: changes are written to a copy of the save and verified by reading it back. | ![S.T.A.L.K.E.R. map](docs/screenshots/stalker-soc-map.png) **S.T.A.L.K.E.R.: Shadow of Chernobyl** — the Zone and a level with people, mutants, artefacts, stashes. |
+| ![Doom II map](docs/screenshots/doom-map.png) **Doom II** — the automap from the save: seen lines, monsters, items, keys, exits. | ![Quake map](docs/screenshots/quake-map.png) **Quake** — level plan with floors, monsters, items, doors and exits. |
+| ![Doom 3 RoE map](docs/screenshots/doom3-roe-map.png) **Doom 3: Resurrection of Evil** — level plan with monsters, items and places. | |
+
+The screenshots are made by `tools/screenshots.mjs` (English interface, test saves; see the comment at the top of the script).
+
+## Accessibility (0.36)
+
+- **⚙ Accessibility** (on the start screen and in the top bar): text size 100–175 %, high contrast, readable font, reduce motion, visible focus ring. Changes apply immediately and are kept in the browser (`localStorage`); the defaults follow the system settings (`prefers-reduced-motion`, `prefers-contrast`, `forced-colors`).
+- **First run**: after the extension is installed it opens the viewer with a welcome — the accessibility settings first, then "Window tour" or "Skip the tour".
+- **Window tour** (the **?** button): the game list, search, the current game, "Open save", sections, the map, the editor, the file and game-files panels, the string encoding. Keys: → / Enter — next, ← — back, Esc — exit; focus stays inside the tour card; parts that are hidden are skipped.
+- The dialog also lists the keyboard shortcuts; the dialog and the tour card are labelled dialogs for screen readers.
+
+## What works now (0.36.0, 7.12.2026)
 
 | Game | Format | Status | Viewing | Editing |
 |---|---|---|---|---|

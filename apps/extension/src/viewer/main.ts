@@ -28,6 +28,9 @@ import { renderStats } from './tabs/stats';
 import { renderSocCharacter, renderSocMap, socOf } from './tabs/soc';
 import { renderVtmbMap, vtmbOf } from './tabs/vtmb';
 import { idtech4Of, renderIdtechMap } from './tabs/idtech';
+import { apply as applyA11y } from './a11y';
+import { openA11yDialog } from './a11y-dialog';
+import { startTour } from './tour';
 import { hplMapOf, renderHplMap } from './tabs/hplmap';
 import { doomMapOf, renderDoomMap } from './tabs/doommap';
 import { renderSocQuests } from './tabs/soctasks';
@@ -331,9 +334,21 @@ onLangChange(() => {
 });
 applyDom();
 
+// ---------- специальные возможности и тур ----------
+applyA11y();
+const openA11y = (welcome = false) => openA11yDialog({ welcome, startTour });
+$('startHelp').onclick = () => openA11y();
+$('btnA11y').onclick = () => openA11y();
+$('btnTour').onclick = () => startTour();
+
 // ---------- старт ----------
 const last = prefGet('game');
 start.show(last && registry.game(last) ? last : null);
+// первый запуск после установки (background.ts открывает viewer.html?welcome): сначала настройки доступности, из них — тур
+if (new URLSearchParams(location.search).has('welcome')) {
+  history.replaceState(null, '', location.pathname);
+  openA11y(true);
+}
 
 /** Предметы каталога в нумерации FormID этого сейва (по порядку загрузки); только с названием. */
 const ITEM_TYPES_UI = new Set(['WEAP', 'ARMO', 'AMMO', 'ALCH', 'MISC', 'BOOK', 'KEYM', 'IMOD', 'CHIP', 'NOTE', 'CCRD', 'CMNY']);
