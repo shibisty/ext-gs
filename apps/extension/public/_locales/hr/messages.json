@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Pregled i uređivanje spremljenih igara: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia i druge — karte, zadaci. Lokalno."
+  },
+  "actionTitle": {
+    "message": "Otvori Game Save Viewer"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Visa och redigera sparfiler: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia m.fl. – kartor, uppdrag, statistik. Körs lokalt."
+  },
+  "actionTitle": {
+    "message": "Öppna Game Save Viewer"
+  }
+}

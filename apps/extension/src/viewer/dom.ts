@@ -1,4 +1,5 @@
 // Маленький помощник для DOM без фреймворка: h('div.cls', { attrs }, ...дети).
+import { langTag } from './i18n';
 type Child = Node | string | number | null | undefined | false;
 type Attrs = Record<string, string | number | boolean | null | undefined | ((e: Event) => void)>;
 
@@ -41,4 +42,4 @@ export function s<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<st
 }
 
 /** Число с тонким пробелом между разрядами. */
-export const num = (v: number): string => Math.round(v).toLocaleString('ru-RU').replace(/\s/g, ' ');
+export const num = (v: number): string => Math.round(v).toLocaleString(langTag()).replace(/\s/g, ' ');

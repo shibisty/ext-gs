@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Oyun kayıtlarını görüntüleyin ve düzenleyin: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia ve dahası. Yerel çalışır."
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer'ı aç"
+  }
+}

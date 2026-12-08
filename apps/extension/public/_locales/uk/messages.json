@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Перегляд і правка збережень: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia тощо — карти, завдання, статистика. Локально."
+  },
+  "actionTitle": {
+    "message": "Відкрити Game Save Viewer"
+  }
+}

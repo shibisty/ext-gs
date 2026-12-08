@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Xem và sửa bản lưu game: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia… — bản đồ, nhiệm vụ, thống kê. Chạy cục bộ."
+  },
+  "actionTitle": {
+    "message": "Mở Game Save Viewer"
+  }
+}

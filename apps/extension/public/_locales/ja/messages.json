@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "ゲームのセーブデータを表示・編集：Fallout、Skyrim、S.T.A.L.K.E.R.、Doom、Quake、Amnesia など — マップ、クエスト、統計。ローカルで動作。"
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer を開く"
+  }
+}

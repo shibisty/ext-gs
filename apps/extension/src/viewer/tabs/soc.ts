@@ -5,11 +5,11 @@ import { fillHoles, maskPath, vectorRelief, ZONE_RELIEF } from '@gsrjs/core';
 import { gameTimeParts, readNpcScript, socRelief, socText, type SocData, type SocLevel, type SocObject, type SocTreasure, type SocTreasureEdit, type SocView } from '@gsrjs/stalker-soc';
 import { barList } from '../charts';
 import { h } from '../dom';
-import { t } from '../i18n';
+import { langTag, t } from '../i18n';
 
 export const socOf = (doc: SaveDocument | null | undefined): SocView | null => ((doc?.extra as { soc?: SocView } | undefined)?.soc ?? null);
-const num = (v: number) => v.toLocaleString('ru-RU');
-const kg = (w: number) => (Math.round(w * 100) / 100).toLocaleString('ru-RU');
+const num = (v: number) => v.toLocaleString(langTag());
+const kg = (w: number) => (Math.round(w * 100) / 100).toLocaleString(langTag());
 const when = (ms: number) => { if (!ms) return '—'; const p = gameTimeParts(ms); return `${p.date} ${p.time.slice(0, 5)}`; };
 
 // ---------- персонаж ----------

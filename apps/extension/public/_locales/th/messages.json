@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "ดูและแก้ไขเซฟเกม: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia และอื่นๆ — แผนที่ เควสต์ สถิติ ทำงานภายในเครื่อง"
+  },
+  "actionTitle": {
+    "message": "เปิด Game Save Viewer"
+  }
+}

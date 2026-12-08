@@ -1,5 +1,11 @@
 {
-  "appName": { "message": "Game Save Viewer" },
-  "appDesc": { "message": "Просмотр и правка игровых сохранений: Skyrim LE/SE, Fallout 3 / New Vegas, S.T.A.L.K.E.R. Всё работает локально." },
-  "actionTitle": { "message": "Открыть Game Save Viewer" }
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Просмотр и правка сохранений: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia и других — карты, задания, статистика. Локально."
+  },
+  "actionTitle": {
+    "message": "Открыть Game Save Viewer"
+  }
 }

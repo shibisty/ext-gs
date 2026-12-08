@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "የጨዋታ ማስቀመጫዎችን ይመልከቱ እና ያርትዑ፦ Fallout፣ Skyrim፣ S.T.A.L.K.E.R.፣ Doom፣ Quake፣ Amnesia እና ሌሎች — ካርታዎች፣ ተልዕኮዎች፣ ስታቲስቲክስ። በአካባቢው ይሰራል።"
+  },
+  "actionTitle": {
+    "message": "Game Save Viewerን ክፈት"
+  }
+}

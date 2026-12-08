@@ -25,7 +25,16 @@ The screenshots are made by `tools/screenshots.mjs` (English interface, test sav
 - **Window tour** (the **?** button): the game list, search, the current game, "Open save", sections, the map, the editor, the file and game-files panels, the string encoding. Keys: → / Enter — next, ← — back, Esc — exit; focus stays inside the tour card; parts that are hidden are skipped.
 - The dialog also lists the keyboard shortcuts; the dialog and the tour card are labelled dialogs for screen readers.
 
-## What works now (0.36.0, 7.12.2026)
+## Languages (0.37)
+
+- The interface is available in all 54 Chrome Web Store languages: ar, am, bg, bn, ca, cs, da, de, el, en, en_GB, en_US, es, es_419, et, fa, fi, fil, fr, gu, he, hi, hr, hu, id, it, ja, kn, ko, lt, lv, ml, mr, ms, nl, no, pl, pt_BR, pt_PT, ro, ru, sk, sl, sr, sv, sw, ta, te, th, tr, uk, vi, zh_CN, zh_TW. The language follows the browser (with `pt` → Brazilian, `es-MX` and other Latin-American regions → `es_419`, `zh-Hant`/TW/HK → Traditional Chinese, `en-GB`/AU/IE… → British English) and can be changed in the language list on the start screen and in the top bar.
+- Arabic, Persian and Hebrew switch the page to right-to-left.
+- Russian and English live in `apps/extension/src/viewer/i18n.ts`; the other languages are `apps/extension/src/viewer/locales/<code>.json` (`store` — the store card, `game` — edition notes and save locations, `ui` — the interface, `lib` — messages of the `@gsrjs/*` library) and are loaded on demand, one chunk per language. The library itself only knows Russian and English: for the other languages its messages are re-registered with the translation in place of the English text. A library message missing from a translation is shown in English.
+- `public/_locales/<code>/messages.json` (store name and description) are generated from the `store` sections: `npm run locales -w apps/extension`. `en` and `ru` are edited by hand.
+- **All translations except Russian and English were made by AI and have not been reviewed by native speakers.** Game-specific names (Fallout reputation titles, S.T.A.L.K.E.R. mutants, difficulty levels) may differ from official localizations. Quest texts of the blueprint tree are only in Russian and English.
+- Tests check that every dictionary has all interface keys and the same placeholders as English.
+
+## What works now (0.37.0, 8.12.2026)
 
 | Game | Format | Status | Viewing | Editing |
 |---|---|---|---|---|

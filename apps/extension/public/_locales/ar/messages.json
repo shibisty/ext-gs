@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "عرض وتحرير ملفات حفظ الألعاب: Fallout وSkyrim وS.T.A.L.K.E.R. وDoom وQuake وAmnesia وغيرها — خرائط ومهام وإحصائيات. يعمل محليًا."
+  },
+  "actionTitle": {
+    "message": "فتح Game Save Viewer"
+  }
+}

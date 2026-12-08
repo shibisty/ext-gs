@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Skatiet un rediģējiet spēļu saglabājumus (Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia u.c.): kartes, uzdevumi. Lokāli."
+  },
+  "actionTitle": {
+    "message": "Atvērt Game Save Viewer"
+  }
+}

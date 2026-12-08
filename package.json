@@ -1,7 +1,7 @@
 {
   "name": "ext-gs",
   "private": true,
-  "version": "0.36.0",
+  "version": "0.37.0",
   "description": "Game Save Viewer — браузерное расширение для Chrome/Firefox на библиотеке gsr (@gsrjs/* из npm)",
   "type": "module",
   "workspaces": [

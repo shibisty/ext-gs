@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "గేమ్ సేవ్‌లను చూడండి, ఎడిట్ చేయండి: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia — మ్యాప్‌లు, క్వెస్ట్‌లు, గణాంకాలు."
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer తెరవండి"
+  }
+}

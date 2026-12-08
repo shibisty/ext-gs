@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Katso ja muokkaa tallennuksia: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia ym. Kartat, tehtävät, tilastot – paikallisesti."
+  },
+  "actionTitle": {
+    "message": "Avaa Game Save Viewer"
+  }
+}

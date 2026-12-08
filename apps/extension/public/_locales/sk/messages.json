@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Prezeranie a úprava uložených hier: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia atď. — mapy, úlohy, štatistiky. Lokálne."
+  },
+  "actionTitle": {
+    "message": "Otvoriť Game Save Viewer"
+  }
+}

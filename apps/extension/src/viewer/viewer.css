@@ -528,3 +528,9 @@ ul.plain{margin:6px 0 0;padding-left:18px}ul.plain li{margin:3px 0}
 .tour-title{font-size:calc(15px * var(--fs,1));text-transform:none;letter-spacing:0;color:var(--text);margin:0 0 6px}
 .tour-text{margin:0 0 12px}
 .tour-btns{display:flex;gap:6px;align-items:center}
+
+/* пока грузится словарь языка — не показывать русский текст разметки (страховка: через 1,5 с показать всё равно) */
+html.loading body{visibility:hidden;animation:gsv-show 0s 1.5s forwards}
+@keyframes gsv-show{to{visibility:visible}}
+select.lang{max-width:11em}
+html[dir=rtl] .arr{display:inline-block;transform:scaleX(-1)}

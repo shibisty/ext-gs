@@ -1,5 +1,6 @@
 // Стартовое окно: карточки игр по группам, поиск; выбор открывает просмотр сейвов этой игры.
-import { gameText, type SaveGame } from '@gsrjs/core';
+import { type SaveGame } from '@gsrjs/core';
+import { gameText } from './i18n';
 import { h } from './dom';
 import { t } from './i18n';
 

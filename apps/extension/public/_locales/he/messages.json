@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "צפייה ועריכה של שמירות: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia ועוד — מפות, משימות, סטטיסטיקה. פועל מקומית."
+  },
+  "actionTitle": {
+    "message": "פתיחת Game Save Viewer"
+  }
+}

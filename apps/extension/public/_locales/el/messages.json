@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Προβολή και επεξεργασία αποθηκεύσεων: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia κ.ά. — χάρτες, αποστολές. Τοπικά."
+  },
+  "actionTitle": {
+    "message": "Άνοιγμα του Game Save Viewer"
+  }
+}

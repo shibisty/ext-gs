@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Se og rediger lagrede spill: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia m.m. – kart, oppdrag, statistikk. Kjører lokalt."
+  },
+  "actionTitle": {
+    "message": "Åpne Game Save Viewer"
+  }
+}

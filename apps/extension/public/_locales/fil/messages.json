@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Tingnan at i-edit ang mga save ng laro: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia at iba pa — mapa, quest, stats. Lokal."
+  },
+  "actionTitle": {
+    "message": "Buksan ang Game Save Viewer"
+  }
+}

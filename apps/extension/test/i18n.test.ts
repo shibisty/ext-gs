@@ -5,10 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { hasMessage, messageKeys, createRegistry } from '@gsrjs/core';
 import { allGames } from '@gsrjs/all';
 import { DICTS } from '../src/viewer/i18n';
+import { LANGS } from '../src/viewer/locales';
 
 const root = resolve(__dirname, '..');
 const view = resolve(root, 'src/viewer');
-const codeFiles = ['main.ts', 'start.ts', 'drop.ts', 'dom.ts', 'a11y.ts', 'a11y-dialog.ts', 'tour.ts', ...readdirSync(resolve(view, 'tabs')).map((f) => `tabs/${f}`)];
+const codeFiles = ['main.ts', 'start.ts', 'drop.ts', 'dom.ts', 'a11y.ts', 'a11y-dialog.ts', 'tour.ts', 'locales.ts', ...readdirSync(resolve(view, 'tabs')).map((f) => `tabs/${f}`)];
 
 describe('языки интерфейса', () => {
   it('русский и английский словари — одинаковые ключи, без пустых строк', () => {
@@ -24,7 +25,7 @@ describe('языки интерфейса', () => {
     for (const k of new Set(keys)) expect(DICTS.ru[k], k).toBeDefined();
   });
   it('в коде интерфейса не осталось русских строк вне словаря', () => {
-    for (const f of codeFiles) {
+    for (const f of codeFiles.filter((x) => x !== 'locales.ts')) { // там названия языков на них самих
       const lines = readFileSync(resolve(view, f), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).map((l) => l.replace(/\/\/.*$|\/\*.*?\*\//g, ''));
       expect(lines.filter((l) => /['"`][^'"`]*[А-Яа-яЁё]/.test(l)), f).toEqual([]);
     }
@@ -34,12 +35,15 @@ describe('языки интерфейса', () => {
     expect(hasMessage('ess.character')).toBe(true);
     expect(messageKeys().length).toBeGreaterThan(100);
   });
-  it('манифест: название и описание из _locales (en по умолчанию, ru)', () => {
+  it('манифест: название и описание из _locales для всех 54 языков', () => {
     const base = JSON.parse(readFileSync(resolve(root, 'manifests/base.json'), 'utf8'));
     expect(base.default_locale).toBe('en');
-    for (const l of ['en', 'ru']) {
+    for (const l of LANGS) {
       const m = JSON.parse(readFileSync(resolve(root, `public/_locales/${l}/messages.json`), 'utf8'));
       for (const k of ['appName', 'appDesc', 'actionTitle']) expect(m[k]?.message, `${l}.${k}`).toBeTruthy();
+      expect(m.appName.message.length, `${l} appName`).toBeLessThanOrEqual(75);
+      expect(m.appDesc.message.length, `${l} appDesc`).toBeLessThanOrEqual(132);
+      expect(m.appDesc.message, `${l} appDesc`).not.toContain('$');
     }
   });
 });

@@ -1,7 +1,7 @@
 // Статистика: группы с поиском по названию.
 import type { SaveDocument } from '@gsrjs/core';
 import { h } from '../dom';
-import { t } from '../i18n';
+import { langTag, t } from '../i18n';
 
 export function renderStats(root: HTMLElement, doc: SaveDocument): void {
   root.textContent = '';
@@ -16,7 +16,7 @@ export function renderStats(root: HTMLElement, doc: SaveDocument): void {
       const list = g.items.filter((i) => !s || i.name.toLowerCase().includes(s));
       if (!list.length) continue;
       box.append(h('div.block', {}, h('h3', {}, `${g.title} (${list.length})`),
-        h('table.grid', {}, h('tbody', {}, ...list.map((i) => h('tr', {}, h('td', {}, i.name), h('td.num', {}, i.value.toLocaleString())))))));
+        h('table.grid', {}, h('tbody', {}, ...list.map((i) => h('tr', {}, h('td', {}, i.name), h('td.num', {}, i.value.toLocaleString(langTag()))))))));
     }
   };
   q.oninput = draw;

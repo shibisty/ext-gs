@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Affichez et modifiez vos sauvegardes : Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia… Cartes, quêtes, stats. En local."
+  },
+  "actionTitle": {
+    "message": "Ouvrir Game Save Viewer"
+  }
+}

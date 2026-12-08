@@ -2,7 +2,7 @@
 // Названия, цены и вес — из каталога игры (папка Data); без него видны только FormID и количества.
 import { catalogGet, hex8, type CatalogEntry, type GameCatalog, type SaveDocument } from '@gsrjs/core';
 import { h, num } from '../dom';
-import { t } from '../i18n';
+import { langTag, t } from '../i18n';
 
 export interface CharacterContext { catalog: GameCatalog | null; pickData(): void; busy: string | null }
 
@@ -125,7 +125,7 @@ export function renderCharacter(root: HTMLElement, doc: SaveDocument, c: Charact
     body));
 }
 
-const fmtW = (w: number) => (Math.round(w * 10) / 10).toLocaleString('ru-RU');
+const fmtW = (w: number) => (Math.round(w * 10) / 10).toLocaleString(langTag());
 
 function karmaMeter(v: { label: string; value: number; text?: string }): HTMLElement {
   const frac = (Math.max(-1000, Math.min(1000, v.value)) + 1000) / 2000;

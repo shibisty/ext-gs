@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Vaata ja muuda mängusalvestusi: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia jt — kaardid, ülesanded, statistika. Kohalik."
+  },
+  "actionTitle": {
+    "message": "Ava Game Save Viewer"
+  }
+}

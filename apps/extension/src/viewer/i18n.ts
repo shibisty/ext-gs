@@ -1,7 +1,11 @@
-// Язык интерфейса: русский и английский. Статичный текст размечен атрибутами data-i (текст), data-i-title,
-// data-i-ph (placeholder), data-i-aria; динамический — через t(). Тексты из библиотеки (сводка, диагностика) — через tr() ядра.
-import { setLocale, type Locale } from '@gsrjs/core';
+// Язык интерфейса: 54 языка (locales.ts). Русский и английский — словари ниже, остальные — locales/<код>.json, грузятся
+// по требованию. Статичный текст размечен атрибутами data-i (текст), data-i-title, data-i-ph (placeholder), data-i-aria;
+// динамический — через t(). Тексты библиотеки (сводка, диагностика) — через tr() ядра: ядро знает только ru/en, поэтому для
+// остальных языков его сообщения перерегистрируются с переводом на месте английского.
+import { gameText as coreGameText, messageKeys, registerMessages, setLocale, tr, type SaveGame } from '@gsrjs/core';
+import { bcp47, isLang, LANGS, matchBrowserLang, RTL_LANGS, type Lang } from './locales';
 
+export type Locale = Lang;
 type Dict = Record<string, string>;
 
 const RU: Dict = {
@@ -1192,15 +1196,69 @@ const EN: Dict = {
   'tour.s.settings.t': "⚙ — accessibility settings, ? — this tour again.",
 };
 
-export const DICTS: Record<Locale, Dict> = { ru: RU, en: EN };
+export const DICTS: { ru: Dict; en: Dict } = { ru: RU, en: EN };
+
+/** Файл перевода: карточка магазина, подписи игр, интерфейс, сообщения библиотеки. */
+export interface LocaleFile { store: Dict; game: Dict; ui: Dict; lib: Dict }
+const files = import.meta.glob<LocaleFile>('./locales/*.json', { import: 'default' });
+const loaded = new Map<Lang, LocaleFile>();
+
+/** Загрузить словарь языка (для ru/en/en_US — ничего не нужно). */
+export async function loadLocale(l: Lang): Promise<LocaleFile | null> {
+  if (l === 'ru' || l === 'en' || l === 'en_US') return null;
+  const got = loaded.get(l);
+  if (got) return got;
+  const load = files[`./locales/${l}.json`];
+  if (!load) return null;
+  let f = await load();
+  if (RTL_LANGS.has(l)) f = mirrorArrows(f);
+  loaded.set(l, f);
+  return f;
+}
+
+// В языках справа налево стрелки в тексте («Открыть карту →», «Назад ▸») должны смотреть в другую сторону.
+const MIRROR: Record<string, string> = { '→': '←', '←': '→', '▸': '◂', '◂': '▸', '▶': '◀', '◀': '▶', '»': '«', '«': '»' };
+const mirror = (s: string): string => s.replace(/[→←▸◂▶◀]/g, (c) => MIRROR[c]!);
+const mapDict = (d: Dict): Dict => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, mirror(v)]));
+function mirrorArrows(f: LocaleFile): LocaleFile {
+  return { store: f.store, game: f.game, ui: mapDict(f.ui), lib: mapDict(f.lib) };
+}
+
 let lang: Locale = 'ru';
+let dict: Dict = RU;
+let game: Dict = {};
 const listeners: Array<() => void> = [];
 
 export const getLang = (): Locale => lang;
+/** BCP 47 текущего языка — для lang и toLocaleString. */
+export const langTag = (): string => bcp47(lang);
 
 export function t(key: string, params: Record<string, string | number> = {}): string {
-  const s = DICTS[lang][key] ?? RU[key] ?? key;
+  const s = dict[key] ?? EN[key] ?? RU[key] ?? key;
   return s.replace(/\{(\w+)\}/g, (_, k: string) => (params[k] !== undefined ? String(params[k]) : `{${k}}`));
+}
+
+/** Название, подпись, группа и путь к сейвам игры на текущем языке. */
+export function gameText(g: SaveGame): ReturnType<typeof coreGameText> {
+  const x = coreGameText(g);
+  return { ...x, hint: game[`${g.id}.hint`] ?? x.hint, savesPath: game[`${g.id}.savesPath`] ?? x.savesPath };
+}
+
+// Исходные тексты библиотеки ({ru, en}) — снимаются при первой смене языка, чтобы можно было вернуть английский.
+const libOrig = new Map<string, { ru: string; en: string }>();
+let libPatched = false;
+function applyLib(f: LocaleFile | null): void {
+  if (lang === 'ru') { setLocale('ru'); return; }
+  for (const k of messageKeys()) {
+    if (libOrig.has(k)) continue;
+    setLocale('ru'); const ru = tr(k);
+    setLocale('en'); const en = tr(k);
+    libOrig.set(k, { ru, en });
+  }
+  setLocale('en');
+  if (!f && !libPatched) return;
+  registerMessages(Object.fromEntries([...libOrig].map(([k, o]) => [k, { ru: o.ru, en: f?.lib[k] ?? o.en }])));
+  libPatched = !!f;
 }
 
 /** Перевести размеченный статичный текст внутри root. */
@@ -1209,22 +1267,31 @@ export function applyDom(root: ParentNode = document): void {
   root.querySelectorAll<HTMLElement>('[data-i-title]').forEach((el) => { el.title = t(el.dataset.iTitle!); });
   root.querySelectorAll<HTMLInputElement>('[data-i-ph]').forEach((el) => { el.placeholder = t(el.dataset.iPh!); });
   root.querySelectorAll<HTMLElement>('[data-i-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.iAria!)); });
-  document.documentElement.lang = lang;
+  document.documentElement.lang = bcp47(lang);
+  document.documentElement.dir = RTL_LANGS.has(lang) ? 'rtl' : 'ltr';
   document.querySelectorAll<HTMLSelectElement>('select.lang').forEach((s) => { s.value = lang; });
 }
 
-/** Сменить язык: библиотека, разметка страницы, подписчики (перерисовка динамических частей). */
-export function setLang(l: Locale): void {
+let pending = 0;
+/** Сменить язык: словарь (при необходимости загрузить), библиотека, разметка страницы, подписчики (перерисовка). */
+export async function setLang(l: Locale): Promise<void> {
+  const my = ++pending;
+  let f: LocaleFile | null = null;
+  try { f = await loadLocale(l); } catch { /* нет сети/чанка — останется английский */ }
+  if (my !== pending) return; // пока грузилось, выбрали другой язык
   lang = l;
-  setLocale(l);
+  dict = l === 'ru' ? RU : f ? { ...EN, ...f.ui } : EN;
+  game = f?.game ?? {};
+  applyLib(f);
   applyDom();
   for (const fn of listeners) fn();
 }
 export const onLangChange = (fn: () => void): void => { listeners.push(fn); };
 
-/** Язык по умолчанию: сохранённый выбор, иначе язык браузера (русский/украинский/белорусский — русский, остальные — английский). */
+/** Язык по умолчанию: сохранённый выбор, иначе язык браузера. */
 export function detectLang(saved: string | null): Locale {
-  if (saved === 'ru' || saved === 'en') return saved;
-  const nav = (globalThis.navigator?.languages?.[0] ?? globalThis.navigator?.language ?? 'en').toLowerCase();
-  return /^(ru|uk|be)\b/.test(nav) ? 'ru' : 'en';
+  if (isLang(saved)) return saved;
+  const nav = globalThis.navigator?.languages?.[0] ?? globalThis.navigator?.language ?? 'en';
+  return matchBrowserLang(nav);
 }
+export { LANGS };

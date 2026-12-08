@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Žaidimų išsaugojimų peržiūra ir redagavimas: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia ir kt. Veikia vietoje."
+  },
+  "actionTitle": {
+    "message": "Atidaryti Game Save Viewer"
+  }
+}

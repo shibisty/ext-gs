@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Vedeți și editați salvări: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia etc. — hărți, misiuni, statistici. Rulează local."
+  },
+  "actionTitle": {
+    "message": "Deschideți Game Save Viewer"
+  }
+}

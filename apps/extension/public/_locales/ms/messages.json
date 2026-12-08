@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Lihat & sunting simpanan Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia dll. — peta, misi, statistik. Diproses setempat."
+  },
+  "actionTitle": {
+    "message": "Buka Game Save Viewer"
+  }
+}

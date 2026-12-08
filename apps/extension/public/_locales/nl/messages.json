@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Savegames bekijken en bewerken: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia e.a. — kaarten, quests, statistieken. Lokaal."
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer openen"
+  }
+}

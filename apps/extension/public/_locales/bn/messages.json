@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "গেম সেভ দেখুন ও এডিট করুন: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia ইত্যাদি — ম্যাপ, কোয়েস্ট, পরিসংখ্যান। লোকালি চলে।"
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer খুলুন"
+  }
+}

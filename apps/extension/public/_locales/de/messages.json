@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Spielstände ansehen und bearbeiten: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia u. a. – Karten, Quests, Statistik. Lokal."
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer öffnen"
+  }
+}

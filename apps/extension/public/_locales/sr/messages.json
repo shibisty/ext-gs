@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Прегледајте и мењајте сачуване игре: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia… — мапе, задаци, статистика. Локално."
+  },
+  "actionTitle": {
+    "message": "Отвори Game Save Viewer"
+  }
+}

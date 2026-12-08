@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Mentések megtekintése, szerkesztése: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia stb. – térképek, küldetések. Helyben fut."
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer megnyitása"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Visualitza i edita partides: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia i més — mapes, missions, estadístiques. En local."
+  },
+  "actionTitle": {
+    "message": "Obre Game Save Viewer"
+  }
+}

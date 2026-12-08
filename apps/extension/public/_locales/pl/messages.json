@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Przeglądaj i edytuj zapisy gier: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia i inne — mapy, zadania, statystyki. Lokalnie."
+  },
+  "actionTitle": {
+    "message": "Otwórz Game Save Viewer"
+  }
+}

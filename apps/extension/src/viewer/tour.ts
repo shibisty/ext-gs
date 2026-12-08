@@ -80,9 +80,11 @@ export function startTour(): void {
     next.focus();
   };
   const onKey = (e: KeyboardEvent) => {
+    const rtl = document.documentElement.dir === 'rtl'; // справа налево «вперёд» — стрелка влево
+    const fwd = rtl ? 'ArrowLeft' : 'ArrowRight', bwd = rtl ? 'ArrowRight' : 'ArrowLeft';
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(); return; }
-    if (e.key === 'ArrowRight' || (e.key === 'Enter' && document.activeElement === document.body)) { e.preventDefault(); e.stopPropagation(); if (i === steps.length - 1) end(); else go(i + 1); return; }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); go(i - 1); return; }
+    if (e.key === fwd || (e.key === 'Enter' && document.activeElement === document.body)) { e.preventDefault(); e.stopPropagation(); if (i === steps.length - 1) end(); else go(i + 1); return; }
+    if (e.key === bwd) { e.preventDefault(); e.stopPropagation(); go(i - 1); return; }
     if (e.key === 'Tab') {
       // фокус остаётся в карточке
       const f = [...card.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];

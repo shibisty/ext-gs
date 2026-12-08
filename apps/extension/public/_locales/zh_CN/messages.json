@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "查看和编辑游戏存档：Fallout、Skyrim、S.T.A.L.K.E.R.、Doom、Quake、Amnesia 等——地图、任务、统计。完全在本地运行。"
+  },
+  "actionTitle": {
+    "message": "打开 Game Save Viewer"
+  }
+}

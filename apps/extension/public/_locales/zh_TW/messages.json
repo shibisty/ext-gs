@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "檢視和編輯遊戲存檔：Fallout、Skyrim、S.T.A.L.K.E.R.、Doom、Quake、Amnesia 等——地圖、任務、統計。完全在本機執行。"
+  },
+  "actionTitle": {
+    "message": "開啟 Game Save Viewer"
+  }
+}

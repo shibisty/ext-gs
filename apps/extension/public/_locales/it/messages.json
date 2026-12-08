@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "Visualizza e modifica i salvataggi: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia e altri — mappe, missioni, statistiche."
+  },
+  "actionTitle": {
+    "message": "Apri Game Save Viewer"
+  }
+}

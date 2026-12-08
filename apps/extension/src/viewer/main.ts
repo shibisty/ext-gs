@@ -4,7 +4,7 @@
 import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/600.css';
 import {
-  catalogGet, catalogSize, createRegistry, keyOf, diffSnapshots, GameMismatchError, gameText, setStringEncoding, tr,
+  catalogGet, catalogSize, createRegistry, keyOf, diffSnapshots, GameMismatchError, setStringEncoding, tr,
   type BlobFile, type GameCatalog, type SaveDocument, type SaveGame, type SaveInput, type StringEncoding,
 } from '@gsrjs/core';
 import { allGames } from '@gsrjs/all';
@@ -12,7 +12,8 @@ import { chronicle, loadChronicle, type ChronEntry } from './chronicle-state';
 import { $, h, num } from './dom';
 import { attachDrop } from './drop';
 import { buildCatalog, buildMap, currentCatalog, currentMap, hasMapFiles, loadPack, packFlow, packNames, restoreCatalog, restoreMap } from './gamedata';
-import { applyDom, detectLang, onLangChange, setLang, t } from './i18n';
+import { applyDom, detectLang, gameText, LANGS, onLangChange, setLang, t } from './i18n';
+import { isLang, LANG_NAMES } from './locales';
 import { questTargets, routeOf } from './mapdata';
 import type { MapLayers } from './mapview';
 import { createStartScreen } from './start';
@@ -38,11 +39,16 @@ import { renderSocQuests } from './tabs/soctasks';
 const prefGet = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
 const prefSet = (k: string, v: string): void => { try { localStorage.setItem(k, v); } catch { /* приватный режим */ } };
 
-setLang(detectLang(prefGet('lang')));
+for (const s of document.querySelectorAll<HTMLSelectElement>('select.lang')) {
+  s.replaceChildren(...LANGS.map((l) => h('option', { value: l, lang: l.replace('_', '-') }, LANG_NAMES[l])));
+}
 const enc = (prefGet('enc') ?? 'auto') as StringEncoding;
 setStringEncoding(enc);
 
 const registry = createRegistry(allGames);
+// язык — после регистрации игр: сообщения их модулей тоже переводятся
+await setLang(detectLang(prefGet('lang')));
+document.documentElement.classList.remove('loading');
 const TABS = ['overview', 'character', 'quests', 'map', 'chronicle', 'stats', 'data', 'edit', 'diag'] as const;
 type Tab = (typeof TABS)[number];
 const NEED_DOC: readonly Tab[] = ['overview', 'character', 'quests', 'stats', 'data', 'edit', 'diag'];
@@ -326,7 +332,7 @@ for (const inp of [fileNames, fileEsm]) inp.onchange = () => { const f = Array.f
 const selEnc = $<HTMLSelectElement>('selEnc');
 selEnc.value = enc;
 selEnc.onchange = () => { setStringEncoding(selEnc.value as StringEncoding); prefSet('enc', selEnc.value); void reopen(); };
-for (const s of document.querySelectorAll<HTMLSelectElement>('select.lang')) s.onchange = () => { prefSet('lang', s.value); setLang(s.value === 'en' ? 'en' : 'ru'); };
+for (const s of document.querySelectorAll<HTMLSelectElement>('select.lang')) s.onchange = () => { if (!isLang(s.value)) return; prefSet('lang', s.value); void setLang(s.value); };
 onLangChange(() => {
   start.refresh();
   if (gameId) selectGame(gameId, true);

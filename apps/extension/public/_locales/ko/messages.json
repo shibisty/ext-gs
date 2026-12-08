@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Game Save Viewer"
+  },
+  "appDesc": {
+    "message": "게임 세이브 보기 및 편집: Fallout, Skyrim, S.T.A.L.K.E.R., Doom, Quake, Amnesia 등 — 맵, 퀘스트, 통계. 로컬에서 실행."
+  },
+  "actionTitle": {
+    "message": "Game Save Viewer 열기"
+  }
+}
